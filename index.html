@@ -138,9 +138,18 @@
             max-width: 768px; margin: 0 auto 16px;
         }
         .hero .lead { font-size: 18px; color: var(--slate-600); max-width: 672px; margin: 0 auto 40px; line-height: 1.65; }
-        .hero-actions { display: flex; flex-direction: column; align-items: center; gap: 16px; margin-bottom: 40px; }
-        .counter { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: var(--slate-500); }
+        .hero-actions { display: flex; flex-direction: column; align-items: center; gap: 16px; margin-bottom: 32px; }
+        .hero-meta-row {
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px;
+            font-size: 14px; font-weight: 500; color: var(--slate-500);
+        }
+        .counter { display: flex; align-items: center; gap: 8px; }
         .counter svg { width: 16px; height: 16px; color: var(--emerald-600); }
+        .wa-inline-link {
+            display: inline-flex; align-items: center; gap: 6px;
+            color: var(--emerald-700); font-weight: 600;
+        }
+        .wa-inline-link:hover { text-decoration: underline; }
 
         .price-banner {
             display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
@@ -268,6 +277,9 @@
         .price-card ul { text-align: left; font-size: 14px; color: var(--slate-700); margin-bottom: 32px; }
         .price-card li { display: flex; align-items: flex-start; gap: 12px; padding: 6px 0; }
         .price-card li b { color: var(--emerald-600); }
+        .price-support-note { margin-top: 16px; font-size: 13px; color: var(--slate-600); }
+        .price-support-note a { color: var(--emerald-700); font-weight: 600; }
+        .price-support-note a:hover { text-decoration: underline; }
 
         /* ---------- FAQ ---------- */
         .faq-list { display: grid; gap: 12px; }
@@ -284,6 +296,7 @@
         .faq-plus { font-size: 24px; line-height: 1; color: var(--emerald-600); transition: transform .2s; }
         details[open] .faq-plus { transform: rotate(45deg); }
         details p { font-size: 14px; color: var(--slate-600); line-height: 1.65; margin-top: 12px; }
+        details p a { color: var(--emerald-700); font-weight: 600; text-decoration: underline; }
 
         /* ---------- Install note ---------- */
         .note-wrap { max-width: 768px; margin: 0 auto 64px; padding: 0 16px; }
@@ -294,6 +307,7 @@
         }
         .note .emoji { font-size: 24px; line-height: 1; }
         .note .title { font-weight: 700; margin-bottom: 4px; }
+        .note a { color: var(--amber-900); font-weight: 700; text-decoration: underline; }
 
         /* ---------- Footer ---------- */
         .site-footer { background: #fff; border-top: 1px solid rgba(226,232,240,.6); padding: 32px 0; text-align: center; font-size: 12px; color: var(--slate-500); }
@@ -387,12 +401,18 @@
                     Download App (APK)
                 </a>
 
-                <!-- Download Counter -->
-                <div class="counter">
-                    <svg fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
-                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
-                    </svg>
-                    <span id="countDisplay">2,743+ active downloads</span>
+                <!-- Download Counter & Direct WhatsApp Help -->
+                <div class="hero-meta-row">
+                    <div class="counter">
+                        <svg fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                        </svg>
+                        <span id="countDisplay">2,743+ active downloads</span>
+                    </div>
+                    <span>•</span>
+                    <a href="https://wa.me/27620728379" target="_blank" rel="noopener noreferrer" class="wa-inline-link">
+                        WhatsApp Setup Help: 062 072 8379
+                    </a>
                 </div>
             </div>
 
@@ -424,7 +444,7 @@
             <div class="container-md receipt-grid">
                 <div class="receipt-copy">
                     <h2 class="font-heading">Powering kitchens that feed the streets—from Soweto to anywhere.</h2>
-                    <p>This is a real receipt from T M Cafe in White City, Soweto, printed straight from Kashera. Kota, cold drinks, cash in the till, and a slip the customer can keep.</p>
+                    <p>This is a real receipt from T M Cafe in White City, Soweto, printed straight from Kashera. Kotas, cold drinks, cash in the till, and a slip the customer can keep.</p>
                     <p>Your shop name, address, tax rate, footer message, and currency are all set inside the app—Rand is default, and you can switch to your own currency in settings.</p>
                 </div>
 
@@ -576,12 +596,16 @@
                         <li><b>✓</b> Recipe tracking &amp; kitchen display</li>
                         <li><b>✓</b> Staff accounts with PINs</li>
                         <li><b>✓</b> Customer credit &amp; financial records</li>
-                        <li><b>✓</b> Support on WhatsApp and email</li>
+                        <li><b>✓</b> Direct support on WhatsApp (062 072 8379)</li>
                     </ul>
 
                     <a href="https://github.com/blackstorey/Kashera/releases/latest/download/Kashera.apk" download class="btn btn-md">
                         Start Free Trial
                     </a>
+
+                    <p class="price-support-note">
+                        Need help setting up your menu? <a href="https://wa.me/27620728379" target="_blank" rel="noopener noreferrer">Message us on WhatsApp: 062 072 8379</a>
+                    </p>
                 </div>
             </div>
         </section>
@@ -626,7 +650,7 @@
 
                     <details>
                         <summary>How do I install the APK? <span class="faq-plus">+</span></summary>
-                        <p>Tap Download APK, open the file, and follow the prompts. Android may ask you to allow installs from unknown sources, which is normal for apps installed outside the Play Store.</p>
+                        <p>Tap Download APK, open the file, and follow the prompts. Android may ask you to allow installs from unknown sources, which is normal for apps installed outside the Play Store. If you get stuck, message <a href="https://wa.me/27620728379" target="_blank" rel="noopener noreferrer">062 072 8379</a> on WhatsApp.</p>
                     </details>
                 </div>
             </div>
@@ -638,7 +662,7 @@
                 <span class="emoji">💡</span>
                 <div>
                     <p class="title">Android Installation Note:</p>
-                    <p>When installing the APK file directly, enable <strong>"Install from unknown sources"</strong> in your Android security settings if prompted.</p>
+                    <p>When installing the APK file directly, enable <strong>"Install from unknown sources"</strong> in your Android security settings if prompted. Need a hand installing? WhatsApp us on <a href="https://wa.me/27620728379" target="_blank" rel="noopener noreferrer">062 072 8379</a>.</p>
                 </div>
             </div>
         </div>
@@ -651,6 +675,8 @@
             <p>© 2026 Kashera POS. Powering Kitchens That Feed the Streets.</p>
 
             <div class="footer-links">
+                <a href="https://wa.me/27620728379" target="_blank" rel="noopener noreferrer">WhatsApp: 062 072 8379</a>
+                <span>•</span>
                 <a href="https://blackstorey.github.io/Kashera/PRIVACY.md">Privacy Policy</a>
                 <span>•</span>
                 <a href="https://blackstorey.github.io/Kashera/TERMS.md">Terms of Service</a>
