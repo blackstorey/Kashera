@@ -7,11 +7,11 @@
     <!-- Google Search Console Verification -->
     <meta name="google-site-verification" content="82YJaaORDvxqsd9_xJgYlnWJXa8i2JLH44EnK7j09Qo" />
 
-    <title>Kashera POS | Feed The Streets</title>
-    <meta name="description" content="Feed The Streets. Track sales, stock, low-stock alerts, credit tabs, staff PINs, and AI stock & rush forecasts from one Android POS for food businesses." />
+    <title>Kashera POS — Feed The Streets | Android POS for Food Businesses</title>
+    <meta name="description" content="Feed The Streets. Android POS for kota shops, mobile kitchens, food trucks, and takeaways. Track stock, low-stock alerts, credit tabs, staff PINs, and AI stock & rush forecasts." />
     <link rel="canonical" href="https://kasherapos.com/" />
-    <meta property="og:title" content="Kashera POS | Feed The Streets" />
-    <meta property="og:description" content="Feed The Streets. Track sales, stock, low-stock alerts, credit tabs, staff PINs, and AI stock & rush forecasts from one Android POS for food businesses." />
+    <meta property="og:title" content="Kashera POS — Feed The Streets" />
+    <meta property="og:description" content="Android POS built for food businesses. Fast checkout, stock & low-stock alerts, credit tabs, staff PINs, and AI stock & rush forecasts." />
     <meta property="og:url" content="https://kasherapos.com/" />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="https://kasherapos.com/icon.png" />
@@ -21,181 +21,209 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- All styles are written by hand below: no Tailwind CDN, no build step needed -->
     <style>
         :root {
-            --slate-50: #F8FAFC;
-            --slate-100: #F1F5F9;
-            --slate-200: #E2E8F0;
-            --slate-300: #CBD5E1;
-            --slate-400: #94A3B8;
-            --slate-500: #64748B;
-            --slate-600: #475569;
-            --slate-700: #334155;
-            --slate-800: #1E293B;
-            --slate-900: #0F172A;
-            --slate-950: #020617;
-            --emerald-50: #ECFDF5;
-            --emerald-200: #A7F3D0;
-            --emerald-400: #34D399;
-            --emerald-500: #10B981;
-            --emerald-600: #059669;
-            --emerald-700: #047857;
-            --emerald-800: #065F46;
-            --amber-50: #FFFBEB;
-            --amber-200: #FDE68A;
-            --amber-900: #78350F;
+            --bg: #F8FAFC;
+            --surface: #FFFFFF;
+            --surface-alt: #F1F5F9;
+            --ink: #0F172A;
+            --ink-strong: #020617;
+            --muted: #475569;
+            --subtle: #64748B;
+            --border: #E2E8F0;
+            --accent: #059669;
+            --accent-hover: #047857;
+            --accent-bright: #10B981;
+            --accent-soft: #ECFDF5;
+            --accent-border: #A7F3D0;
+            --accent-ink: #065F46;
             --heading: 'Plus Jakarta Sans', 'Trebuchet MS', Arial, sans-serif;
             --body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+            --radius-sm: 10px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+            --shadow-sm: 0 4px 16px rgba(15, 23, 42, 0.06);
+            --shadow-cta: 0 10px 24px rgba(5, 150, 105, 0.22);
         }
 
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
         html { scroll-behavior: smooth; }
         body {
             font-family: var(--body);
-            background: var(--slate-50);
-            color: var(--slate-900);
-            line-height: 1.5;
+            background: var(--bg);
+            color: var(--ink);
+            line-height: 1.55;
             -webkit-font-smoothing: antialiased;
         }
-        ::selection { background: var(--emerald-500); color: #fff; }
+        ::selection { background: var(--accent-bright); color: #FFFFFF; }
         img { display: block; max-width: 100%; }
         a { color: inherit; text-decoration: none; }
         ul { list-style: none; }
         h1, h2, h3, .font-heading { font-family: var(--heading); }
-        section[id] { scroll-margin-top: 7rem; }
-        :focus-visible { outline: 3px solid var(--emerald-500); outline-offset: 3px; border-radius: 6px; }
+        section[id] { scroll-margin-top: 84px; }
+        :focus-visible { outline: 3px solid var(--accent-bright); outline-offset: 3px; border-radius: 8px; }
 
-        .container { max-width: 1152px; margin: 0 auto; padding: 0 16px; }
-        .container-md { max-width: 1024px; margin: 0 auto; padding: 0 16px; }
-        .container-sm { max-width: 768px; margin: 0 auto; padding: 0 16px; }
+        .wrap { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+        .wrap-narrow { max-width: 780px; margin: 0 auto; padding: 0 20px; }
 
-        /* ---------- Header ---------- */
-        .site-header {
+        /* Header */
+        .header {
             position: sticky; top: 0; z-index: 50;
-            background: rgba(248,250,252,.8);
-            -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba(226,232,240,.6);
+            background: rgba(248, 250, 252, 0.86);
+            -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
         }
-        .nav-row { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-        .logo-link { display: flex; align-items: center; gap: 12px; }
-        .logo-link img {
-            width: 36px; height: 36px; border-radius: 12px;
-            background: #000; border: 1px solid var(--slate-800);
-            box-shadow: 0 1px 2px rgba(0,0,0,.08);
+        .header-inner {
+            display: flex; align-items: center; justify-content: space-between;
+            height: 68px; gap: 16px;
         }
-        .logo-link span { font-family: var(--heading); font-weight: 800; font-size: 20px; letter-spacing: -0.025em; color: var(--slate-900); }
-        .main-nav { display: none; align-items: center; gap: 32px; font-size: 14px; font-weight: 500; color: var(--slate-600); }
-        .main-nav a { transition: color .2s; }
-        .main-nav a:hover { color: var(--emerald-700); }
+        .brand { display: inline-flex; align-items: center; gap: 11px; }
+        .brand img {
+            width: 36px; height: 36px; border-radius: 11px;
+            background: #020617; border: 1px solid #1E293B;
+        }
+        .brand-name {
+            font-family: var(--heading); font-weight: 800; font-size: 19px;
+            letter-spacing: -0.025em; color: var(--ink-strong);
+        }
+        .nav-links {
+            display: none; align-items: center; gap: 28px;
+            font-size: 14px; font-weight: 500; color: var(--muted);
+        }
+        .nav-links a:hover { color: var(--ink-strong); }
+        .header-actions { display: flex; align-items: center; gap: 10px; }
 
-        /* Mobile section links (desktop uses .main-nav) */
-        .mobile-nav {
-            display: flex; gap: 8px; overflow-x: auto; padding: 0 16px 10px;
-            -webkit-overflow-scrolling: touch; scrollbar-width: none;
-        }
-        .mobile-nav::-webkit-scrollbar { display: none; }
-        .mobile-nav a {
-            flex: 0 0 auto; padding: 7px 16px; border-radius: 999px;
-            background: #fff; border: 1px solid var(--slate-200);
-            font-size: 14px; font-weight: 600; color: var(--slate-700);
-        }
-        .mobile-nav a:active { background: var(--emerald-50); border-color: var(--emerald-200); color: var(--emerald-700); }
-
-        /* ---------- Buttons ---------- */
+        /* Buttons */
         .btn {
-            display: inline-flex; align-items: center; justify-content: center;
-            font-family: var(--body); font-weight: 700; color: #fff;
-            background: var(--emerald-600); border-radius: 999px;
-            transition: background .2s, box-shadow .2s, transform .2s;
+            display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+            font-family: var(--body); font-weight: 600; border-radius: 999px;
+            transition: background 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+            white-space: nowrap;
         }
-        .btn:hover { background: var(--emerald-700); }
-        .btn-sm { padding: 8px 20px; font-size: 14px; font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
-        .btn-sm:hover { box-shadow: 0 4px 8px rgba(0,0,0,.1); }
-        .btn-lg { width: 100%; padding: 16px 40px; font-size: 18px; box-shadow: 0 10px 15px rgba(5,150,105,.2); }
-        .btn-lg:hover { transform: translateY(-2px); }
-        .btn-lg svg { width: 24px; height: 24px; margin-right: 12px; }
-        .btn-md { width: 100%; padding: 14px 32px; font-size: 16px; box-shadow: 0 10px 15px rgba(5,150,105,.2); }
-
-        /* ---------- Hero ---------- */
-        .hero { max-width: 896px; margin: 0 auto; padding: 64px 16px; text-align: center; }
-        .badge {
-            display: inline-flex; align-items: center; gap: 8px;
-            padding: 6px 16px; margin-bottom: 24px;
-            border-radius: 999px; background: var(--emerald-50);
-            border: 1px solid rgba(167,243,208,.6);
-            color: var(--emerald-800); font-size: 12px; font-weight: 600;
+        .btn-primary {
+            background: var(--accent); color: #FFFFFF;
+            box-shadow: var(--shadow-cta);
         }
-        .ping-dot { position: relative; display: inline-flex; width: 8px; height: 8px; }
-        .ping-dot::before, .ping-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; }
-        .ping-dot::before { background: var(--emerald-400); opacity: .75; animation: ping 1s cubic-bezier(0,0,.2,1) infinite; }
-        .ping-dot::after { background: var(--emerald-600); }
-        @keyframes ping { 75%, 100% { transform: scale(2); opacity: 0; } }
-
-        .hero h1 {
-            font-size: 36px; font-weight: 800; color: var(--slate-950);
-            letter-spacing: -0.025em; line-height: 1.25;
-            max-width: 768px; margin: 0 auto 16px;
+        .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+        .btn-secondary {
+            background: var(--surface); color: var(--ink);
+            border: 1px solid var(--border); box-shadow: var(--shadow-xs);
         }
-        .hero .lead { font-size: 18px; color: var(--slate-600); max-width: 672px; margin: 0 auto 40px; line-height: 1.65; }
-        .hero-actions { display: flex; flex-direction: column; align-items: center; gap: 16px; margin-bottom: 32px; }
-        .hero-meta-row {
-            display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px;
-            font-size: 14px; font-weight: 500; color: var(--slate-500);
-        }
-        .counter { display: flex; align-items: center; gap: 8px; }
-        .counter svg { width: 16px; height: 16px; color: var(--emerald-600); }
-        .wa-inline-link {
-            display: inline-flex; align-items: center; gap: 6px;
-            color: var(--emerald-700); font-weight: 600;
-        }
-        .wa-inline-link:hover { text-decoration: underline; }
+        .btn-secondary:hover { border-color: #CBD5E1; background: var(--surface-alt); }
+        .btn-nav { padding: 9px 18px; font-size: 13.5px; }
+        .btn-hero { padding: 15px 28px; font-size: 16px; }
+        .btn-block { width: 100%; padding: 14px 24px; font-size: 15px; }
 
-        .price-banner {
-            display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
-            background: #fff; border: 1px solid var(--slate-200); border-radius: 16px;
-            padding: 14px 24px; font-size: 14px; box-shadow: 0 1px 2px rgba(15,23,42,.06);
-        }
-        .price-banner .trial { font-weight: 700; color: var(--slate-900); }
-        .price-banner .divider { display: none; color: var(--slate-300); }
-        .price-banner .then { color: var(--slate-600); }
-        .price-banner .then strong { color: var(--emerald-700); font-weight: 800; font-size: 16px; }
-
-        /* ---------- Audience strip ---------- */
-        .audience { padding: 32px 0; background: #fff; border-top: 1px solid rgba(226,232,240,.6); border-bottom: 1px solid rgba(226,232,240,.6); text-align: center; }
-        .audience .eyebrow { font-size: 12px; font-weight: 700; color: var(--slate-400); text-transform: uppercase; letter-spacing: .1em; margin-bottom: 16px; }
-        .pill-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-        .pill { padding: 8px 16px; background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: 999px; font-size: 14px; font-weight: 500; color: var(--slate-700); }
-
-        /* ---------- Section headings ---------- */
-        .section { padding: 64px 0; }
-        .section-white { background: #fff; border-top: 1px solid rgba(226,232,240,.6); border-bottom: 1px solid rgba(226,232,240,.6); }
-        .section-head { text-align: center; margin-bottom: 56px; }
-        .section-head h2 { font-size: 30px; font-weight: 700; color: var(--slate-950); letter-spacing: -0.025em; }
-        .section-head p { color: var(--slate-500); margin-top: 8px; }
-
-        /* ---------- Receipt section ---------- */
-        .receipt-grid { display: grid; gap: 56px; align-items: center; }
-        .receipt-copy h2 { font-size: 30px; font-weight: 800; color: var(--slate-950); letter-spacing: -0.025em; line-height: 1.2; margin-bottom: 16px; }
-        .receipt-copy p { color: var(--slate-600); line-height: 1.65; margin-bottom: 16px; }
-        .receipt-stage { display: flex; flex-direction: column; align-items: center; padding: 8px 0 12px; }
-
-        /* The slip: thermal paper, torn edges, slight tilt */
-        .slip-shadow {
-            width: 100%; max-width: 340px;
-            transform: rotate(2.2deg);
-            transition: transform .35s ease;
-            filter: drop-shadow(0 22px 28px rgba(15,23,42,.2)) drop-shadow(0 2px 3px rgba(15,23,42,.12));
-        }
-        .slip-shadow:hover { transform: rotate(0deg) translateY(-4px); }
-        .slip {
-            position: relative;
-            padding: 34px 24px 40px;
+        /* Hero */
+        .hero {
+            padding: 76px 0 68px;
+            text-align: center;
             background:
-                repeating-linear-gradient(0deg, rgba(15,23,42,.018) 0 1px, transparent 1px 3px),
-                linear-gradient(180deg, #FFFFFF 0%, #FBFAF4 100%);
+                radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.09), transparent 58%),
+                var(--bg);
+            border-bottom: 1px solid var(--border);
+        }
+        .pill-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 6px 14px; border-radius: 999px;
+            background: var(--accent-soft); border: 1px solid var(--accent-border);
+            color: var(--accent-ink); font-size: 13px; font-weight: 600;
+            margin-bottom: 24px;
+        }
+        .status-dot {
+            width: 7px; height: 7px; border-radius: 50%; background: var(--accent);
+        }
+        .hero h1 {
+            font-size: 42px; font-weight: 800; color: var(--ink-strong);
+            letter-spacing: -0.03em; line-height: 1.12;
+            max-width: 780px; margin: 0 auto 18px;
+        }
+        .hero-sub {
+            font-size: 18px; color: var(--muted); max-width: 640px;
+            margin: 0 auto 32px; line-height: 1.6;
+        }
+        .hero-cta-group {
+            display: flex; flex-direction: column; align-items: center;
+            gap: 12px; margin-bottom: 28px;
+        }
+        .hero-meta {
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+            gap: 10px 18px; font-size: 13.5px; color: var(--subtle);
+        }
+        .hero-meta a { color: var(--accent); font-weight: 600; }
+        .hero-meta a:hover { text-decoration: underline; }
+        .trial-strip {
+            display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px;
+            background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+            padding: 12px 22px; font-size: 14px; box-shadow: var(--shadow-xs);
+        }
+        .trial-strip strong { color: var(--ink-strong); }
+        .trial-strip .price-tag { color: var(--accent); font-weight: 800; font-size: 15.5px; }
+
+        /* Segments */
+        .segments {
+            padding: 28px 0; background: var(--surface);
+            border-bottom: 1px solid var(--border); text-align: center;
+        }
+        .segments-label {
+            font-size: 11.5px; font-weight: 700; letter-spacing: 0.09em;
+            text-transform: uppercase; color: var(--subtle); margin-bottom: 14px;
+        }
+        .segments-list {
+            display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+        }
+        .segment-chip {
+            padding: 7px 15px; border-radius: 999px;
+            background: var(--bg); border: 1px solid var(--border);
+            font-size: 13.5px; font-weight: 500; color: var(--ink);
+        }
+
+        /* Sections */
+        .section { padding: 80px 0; }
+        .section-alt {
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+        .section-header { text-align: center; max-width: 620px; margin: 0 auto 52px; }
+        .section-header h2 {
+            font-size: 32px; font-weight: 800; color: var(--ink-strong);
+            letter-spacing: -0.025em; line-height: 1.2; margin-bottom: 10px;
+        }
+        .section-header p { font-size: 16px; color: var(--muted); }
+
+        /* Proof / Receipt Split */
+        .proof-grid { display: grid; gap: 48px; align-items: center; }
+        .proof-copy h2 {
+            font-size: 32px; font-weight: 800; color: var(--ink-strong);
+            letter-spacing: -0.025em; line-height: 1.18; margin-bottom: 14px;
+        }
+        .proof-copy p { color: var(--muted); font-size: 15.5px; margin-bottom: 14px; }
+        .proof-points { margin-top: 20px; display: grid; gap: 10px; }
+        .proof-points li {
+            display: flex; align-items: center; gap: 10px;
+            font-size: 14px; font-weight: 500; color: var(--ink);
+        }
+        .check-mark {
+            width: 20px; height: 20px; border-radius: 50%;
+            background: var(--accent-soft); color: var(--accent);
+            display: inline-flex; align-items: center; justify-content: center;
+            font-size: 12px; font-weight: 700; flex-shrink: 0;
+        }
+
+        .receipt-frame { display: flex; flex-direction: column; align-items: center; }
+        .slip-shadow {
+            width: 100%; max-width: 340px; transform: rotate(1.5deg);
+            transition: transform 0.3s ease;
+            filter: drop-shadow(0 20px 26px rgba(15, 23, 42, 0.16));
+        }
+        .slip-shadow:hover { transform: rotate(0deg) translateY(-3px); }
+        .slip {
+            position: relative; padding: 32px 24px 38px;
+            background: linear-gradient(180deg, #FFFFFF 0%, #FAF9F4 100%);
             color: #1B1B1B;
             font-family: 'Courier New', ui-monospace, 'Roboto Mono', monospace;
             font-size: 13.5px; line-height: 1.5;
@@ -203,263 +231,237 @@
                 conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 18px 9px repeat-x,
                 conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / 18px 9px repeat-x,
                 linear-gradient(#000 0 0) center / 100% calc(100% - 16px) no-repeat;
-                    mask:
+            mask:
                 conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 18px 9px repeat-x,
                 conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / 18px 9px repeat-x,
                 linear-gradient(#000 0 0) center / 100% calc(100% - 16px) no-repeat;
         }
-        .slip-name { text-align: center; font-family: var(--heading); font-weight: 800; font-size: 24px; color: #2F5BE0; letter-spacing: -0.01em; }
-        .slip-addr { text-align: center; font-size: 12px; color: #6B7280; margin-top: 8px; line-height: 1.55; }
-        .slip-order { text-align: center; font-weight: 700; color: #D93025; margin-top: 10px; letter-spacing: .02em; }
-        .slip-rule { border: none; border-top: 2px dashed #A8B0BC; margin: 14px 0; }
+        .slip-name { text-align: center; font-family: var(--heading); font-weight: 800; font-size: 23px; color: #1E40AF; }
+        .slip-addr { text-align: center; font-size: 12px; color: #6B7280; margin-top: 6px; }
+        .slip-order { text-align: center; font-weight: 700; color: #DC2626; margin-top: 8px; }
+        .slip-rule { border: none; border-top: 2px dashed #CBD5E1; margin: 13px 0; }
         .slip-row { display: flex; gap: 8px; padding: 2px 0; }
         .slip-row .item { flex: 1; }
         .slip-row .qty { width: 28px; text-align: center; }
         .slip-row .price { width: 70px; text-align: right; }
-        .slip-head { font-weight: 700; border-bottom: 1px solid #1B1B1B; padding-bottom: 4px; margin-bottom: 4px; text-transform: uppercase; font-size: 12px; letter-spacing: .06em; }
+        .slip-head { font-weight: 700; border-bottom: 1px solid #1B1B1B; padding-bottom: 4px; margin-bottom: 4px; font-size: 12px; text-transform: uppercase; }
         .slip-sum { display: flex; justify-content: space-between; padding: 2px 0; }
-        .slip-total { display: flex; justify-content: space-between; align-items: baseline; font-weight: 700; font-size: 20px; margin-top: 6px; padding: 6px 0; border-top: 1px solid #1B1B1B; border-bottom: 1px solid #1B1B1B; }
-        .slip-pay { position: relative; display: flex; justify-content: space-between; padding: 2px 0; }
+        .slip-total { display: flex; justify-content: space-between; font-weight: 700; font-size: 19px; margin-top: 6px; padding: 6px 0; border-top: 1px solid #1B1B1B; border-bottom: 1px solid #1B1B1B; }
+        .slip-pay { display: flex; justify-content: space-between; margin-top: 10px; }
         .slip-meta { text-align: center; font-size: 12px; color: #6B7280; }
-        .slip-thanks { text-align: center; font-weight: 700; font-size: 14px; }
-        .slip-note { text-align: center; font-size: 12px; color: #2E8B65; margin-top: 4px; line-height: 1.45; }
-        .slip-stamp {
-            position: absolute; right: 18px; bottom: 138px;
-            transform: rotate(-14deg);
-            border: 3px double #0B7A5F; color: #0B7A5F;
-            font-family: var(--heading); font-weight: 800; font-size: 15px; letter-spacing: .12em;
-            padding: 4px 12px; border-radius: 6px; opacity: .78; text-transform: uppercase;
-            background: rgba(236,253,245,.35);
-            pointer-events: none;
-        }
-        .slip-barcode {
-            height: 34px; margin: 16px auto 6px; width: 78%;
-            background: repeating-linear-gradient(90deg,
-                #1B1B1B 0 2px, transparent 2px 4px,
-                #1B1B1B 4px 5px, transparent 5px 8px,
-                #1B1B1B 8px 11px, transparent 11px 13px,
-                #1B1B1B 13px 14px, transparent 14px 17px);
-        }
-        .slip-brand { text-align: center; font-size: 10.5px; letter-spacing: .14em; color: #8A93A0; text-transform: uppercase; }
-        .receipt-caption { font-size: 12px; color: var(--slate-400); margin-top: 18px; }
+        .slip-thanks { text-align: center; font-weight: 700; font-size: 13.5px; }
+        .slip-note { text-align: center; font-size: 11.5px; color: #047857; margin-top: 4px; }
+        .slip-brand { text-align: center; font-size: 10.5px; letter-spacing: 0.14em; color: #64748B; text-transform: uppercase; margin-top: 14px; }
+        .receipt-caption { font-size: 12.5px; color: var(--subtle); margin-top: 16px; }
 
-        /* ---------- Feature cards ---------- */
-        .card-grid { display: grid; gap: 24px; }
+        /* Grids & Cards */
+        .grid-3 { display: grid; gap: 22px; }
         .card {
-            padding: 24px; background: #fff;
-            border: 1px solid rgba(226,232,240,.8); border-radius: 16px;
-            box-shadow: 0 1px 2px rgba(15,23,42,.06);
-            transition: border-color .2s;
+            background: var(--bg); border: 1px solid var(--border);
+            border-radius: var(--radius-md); padding: 24px;
+            box-shadow: var(--shadow-xs);
         }
-        .card.hoverable:hover { border-color: rgba(16,185,129,.4); }
-        .card .icon-box {
-            width: 40px; height: 40px; margin-bottom: 16px;
-            display: flex; align-items: center; justify-content: center;
-            background: var(--emerald-50); color: var(--emerald-600); border-radius: 12px; font-size: 20px;
+        .section-alt .card { background: var(--surface); }
+        .icon-badge {
+            width: 38px; height: 38px; border-radius: var(--radius-sm);
+            background: var(--accent-soft); color: var(--accent);
+            display: inline-flex; align-items: center; justify-content: center;
+            font-size: 18px; margin-bottom: 14px;
         }
-        .card h3 { font-weight: 700; font-size: 18px; color: var(--slate-900); margin-bottom: 4px; }
-        .card p { font-size: 14px; color: var(--slate-600); line-height: 1.65; }
-        .step-num {
-            width: 40px; height: 40px; margin-bottom: 16px;
-            display: flex; align-items: center; justify-content: center;
-            background: var(--emerald-600); color: #fff; border-radius: 50%;
-            font-family: var(--heading); font-weight: 800;
+        .card h3 { font-size: 17.5px; font-weight: 700; color: var(--ink-strong); margin-bottom: 6px; }
+        .card p { font-size: 14.5px; color: var(--muted); }
+        .step-badge {
+            width: 34px; height: 34px; border-radius: 50%;
+            background: var(--accent); color: #FFFFFF;
+            font-family: var(--heading); font-weight: 800; font-size: 14px;
+            display: inline-flex; align-items: center; justify-content: center;
+            margin-bottom: 14px;
         }
 
-        /* ---------- Pricing ---------- */
-        .price-card {
-            max-width: 448px; margin: 0 auto; padding: 32px; text-align: center;
-            background: var(--slate-50); border: 2px solid rgba(16,185,129,.5); border-radius: 24px;
-            box-shadow: 0 10px 25px rgba(5,150,105,.12);
+        /* Pricing */
+        .pricing-box {
+            max-width: 460px; margin: 0 auto;
+            background: var(--bg); border: 1.5px solid var(--accent-bright);
+            border-radius: var(--radius-lg); padding: 34px; text-align: center;
+            box-shadow: var(--shadow-sm);
         }
-        .price-card .trial { color: var(--emerald-700); font-weight: 700; font-size: 18px; }
-        .price-card .amount { margin-top: 12px; font-size: 60px; font-weight: 800; letter-spacing: -0.025em; color: var(--slate-950); line-height: 1.1; }
-        .price-card .amount span { font-size: 20px; font-weight: 600; color: var(--slate-500); letter-spacing: 0; }
-        .price-card .after { font-size: 14px; color: var(--slate-500); margin: 8px 0 24px; }
-        .price-card ul { text-align: left; font-size: 14px; color: var(--slate-700); margin-bottom: 32px; }
-        .price-card li { display: flex; align-items: flex-start; gap: 12px; padding: 6px 0; }
-        .price-card li b { color: var(--emerald-600); }
-        .price-support-note { margin-top: 16px; font-size: 13px; color: var(--slate-600); }
-        .price-support-note a { color: var(--emerald-700); font-weight: 600; }
-        .price-support-note a:hover { text-decoration: underline; }
+        .pricing-trial { color: var(--accent); font-weight: 700; font-size: 15px; }
+        .pricing-amount {
+            font-family: var(--heading); font-size: 56px; font-weight: 800;
+            color: var(--ink-strong); letter-spacing: -0.03em; line-height: 1.1;
+            margin: 10px 0 6px;
+        }
+        .pricing-amount span { font-size: 18px; font-weight: 600; color: var(--subtle); }
+        .pricing-sub { font-size: 13.5px; color: var(--muted); margin-bottom: 24px; }
+        .pricing-list { text-align: left; display: grid; gap: 10px; margin-bottom: 28px; font-size: 14px; color: var(--ink); }
+        .pricing-list li { display: flex; align-items: flex-start; gap: 10px; }
+        .pricing-help { margin-top: 16px; font-size: 13px; color: var(--muted); }
+        .pricing-help a { color: var(--accent); font-weight: 600; }
+        .pricing-help a:hover { text-decoration: underline; }
 
-        /* ---------- FAQ ---------- */
-        .faq-list { display: grid; gap: 12px; }
+        /* FAQ */
+        .faq-stack { display: grid; gap: 12px; }
         details {
-            background: #fff; border: 1px solid rgba(226,232,240,.8); border-radius: 16px;
-            box-shadow: 0 1px 2px rgba(15,23,42,.06); padding: 16px 24px;
+            background: var(--surface); border: 1px solid var(--border);
+            border-radius: var(--radius-md); padding: 18px 22px; box-shadow: var(--shadow-xs);
         }
         summary {
             display: flex; align-items: center; justify-content: space-between; gap: 16px;
             cursor: pointer; list-style: none;
-            font-family: var(--heading); font-weight: 700; color: var(--slate-900);
+            font-family: var(--heading); font-weight: 700; font-size: 15.5px; color: var(--ink-strong);
         }
         summary::-webkit-details-marker { display: none; }
-        .faq-plus { font-size: 24px; line-height: 1; color: var(--emerald-600); transition: transform .2s; }
-        details[open] .faq-plus { transform: rotate(45deg); }
-        details p { font-size: 14px; color: var(--slate-600); line-height: 1.65; margin-top: 12px; }
-        details p a { color: var(--emerald-700); font-weight: 600; text-decoration: underline; }
+        .plus-icon { font-size: 22px; line-height: 1; color: var(--accent); transition: transform 0.2s ease; }
+        details[open] .plus-icon { transform: rotate(45deg); }
+        details p { margin-top: 10px; font-size: 14px; color: var(--muted); }
+        details p a { color: var(--accent); font-weight: 600; text-decoration: underline; }
 
-        /* ---------- Install note ---------- */
-        .note-wrap { max-width: 768px; margin: 0 auto 64px; padding: 0 16px; }
-        .note {
-            display: flex; align-items: flex-start; gap: 16px; padding: 20px;
-            background: var(--amber-50); border: 1px solid rgba(253,230,138,.8); border-radius: 16px;
-            font-size: 14px; color: var(--amber-900);
+        /* Footer */
+        .footer {
+            background: var(--surface); border-top: 1px solid var(--border);
+            padding: 44px 0; font-size: 13.5px; color: var(--muted);
         }
-        .note .emoji { font-size: 24px; line-height: 1; }
-        .note .title { font-weight: 700; margin-bottom: 4px; }
-        .note a { color: var(--amber-900); font-weight: 700; text-decoration: underline; }
+        .footer-top {
+            display: flex; flex-direction: column; gap: 24px;
+            padding-bottom: 28px; border-bottom: 1px solid var(--border);
+        }
+        .footer-tagline { margin-top: 8px; font-size: 13.5px; color: var(--subtle); max-width: 360px; }
+        .footer-cols { display: flex; flex-wrap: wrap; gap: 36px; }
+        .footer-col h4 {
+            font-family: var(--heading); font-size: 12px; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-strong);
+            margin-bottom: 10px;
+        }
+        .footer-col ul { display: grid; gap: 7px; }
+        .footer-col a:hover { color: var(--ink-strong); text-decoration: underline; }
+        .footer-bottom {
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+            gap: 12px; padding-top: 20px; font-size: 12.5px; color: var(--subtle);
+        }
 
-        /* ---------- Footer ---------- */
-        .site-footer { background: #fff; border-top: 1px solid rgba(226,232,240,.6); padding: 32px 0; text-align: center; font-size: 12px; color: var(--slate-500); }
-        .site-footer p { margin-bottom: 12px; }
-        .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
-        .footer-links a:hover { text-decoration: underline; }
-
-        /* ---------- Breakpoints ---------- */
         @media (min-width: 640px) {
-            .container, .container-md, .container-sm, .hero, .note-wrap { padding-left: 24px; padding-right: 24px; }
-            .hero { padding-top: 80px; padding-bottom: 96px; }
-            .hero h1 { font-size: 60px; line-height: 1.15; }
-            .hero .lead { font-size: 20px; }
-            .badge { font-size: 14px; }
-            .btn-lg { width: auto; }
-            .price-banner { flex-direction: row; }
-            .price-banner .divider { display: inline; }
+            .hero { padding: 92px 0 80px; }
+            .hero h1 { font-size: 56px; }
+            .hero-cta-group { flex-direction: row; justify-content: center; }
         }
         @media (min-width: 768px) {
-            .main-nav { display: flex; }
-            .mobile-nav { display: none; }
-            .section { padding: 96px 0; }
-            .receipt-grid { grid-template-columns: 1fr 1fr; }
-            .card-grid.cols-3 { grid-template-columns: repeat(2, 1fr); }
-            .card-grid.steps { grid-template-columns: repeat(3, 1fr); }
-        }
-        @media (min-width: 1024px) {
-            .container { padding-left: 32px; padding-right: 32px; }
-            .card-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+            .nav-links { display: flex; }
+            .proof-grid { grid-template-columns: 1.05fr 0.95fr; }
+            .grid-3 { grid-template-columns: repeat(3, 1fr); }
+            .footer-top { flex-direction: row; justify-content: space-between; align-items: flex-start; }
         }
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
-            .ping-dot::before { animation: none; }
-            .slip-shadow, .btn, .faq-plus { transition: none; }
+            .btn, .slip-shadow, .plus-icon { transition: none; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Header Navigation -->
-    <header class="site-header">
-        <div class="container nav-row">
-            <a href="#top" class="logo-link">
-                <img src="https://kasherapos.com/icon.png" alt="Kashera POS Logo" width="36" height="36">
-                <span>Kashera POS</span>
+    <header class="header">
+        <div class="wrap header-inner">
+            <a href="#top" class="brand">
+                <img src="https://kasherapos.com/icon.png" alt="Kashera POS logo" width="36" height="36">
+                <span class="brand-name">Kashera POS</span>
             </a>
-            <nav class="main-nav" aria-label="Main">
+
+            <nav class="nav-links" aria-label="Primary navigation">
                 <a href="#features">Features</a>
                 <a href="#how-it-works">How it works</a>
                 <a href="#pricing">Pricing</a>
                 <a href="#faq">FAQ</a>
             </nav>
-            <a href="https://github.com/blackstorey/Kashera/releases/latest/download/Kashera.apk" download class="btn btn-sm">
-                Download APK
-            </a>
+
+            <div class="header-actions">
+                <a href="https://play.google.com/store" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-nav">
+                    Get on Google Play
+                </a>
+            </div>
         </div>
-        <nav class="mobile-nav" aria-label="Sections">
-            <a href="#features">Features</a>
-            <a href="#how-it-works">How it works</a>
-            <a href="#pricing">Pricing</a>
-            <a href="#faq">FAQ</a>
-        </nav>
     </header>
 
     <main id="top">
 
-        <!-- Hero Section -->
+        <!-- Hero -->
         <section class="hero">
+            <div class="wrap">
+                <div class="pill-badge">
+                    <span class="status-dot" aria-hidden="true"></span>
+                    Feed The Streets &middot; Android POS for Food Businesses
+                </div>
 
-            <!-- Target Badge -->
-            <div class="badge">
-                <span class="ping-dot"></span>
-                Feed The Streets &middot; Built for Food Businesses
-            </div>
+                <h1>Feed The Streets</h1>
+                <p class="hero-sub">
+                    Built for kota shops, mobile kitchens, food trucks, and takeaways. Process orders fast, track stock and low-stock alerts, manage credit tabs, and spot rush hours from Android.
+                </p>
 
-            <!-- Headline & Subheading -->
-            <h1>Feed The Streets</h1>
-            <p class="lead">
-                Keep orders moving, track stock and low-stock alerts, manage customer credit tabs, and spot rush patterns from your Android phone or tablet.
-            </p>
-
-            <!-- Primary Actions -->
-            <div class="hero-actions">
-                <a id="downloadButton"
-                   href="https://github.com/blackstorey/Kashera/releases/latest/download/Kashera.apk"
-                   download
-                   class="btn btn-lg">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                    </svg>
-                    Download App (APK)
-                </a>
-
-                <!-- Download Counter & Direct WhatsApp Help -->
-                <div class="hero-meta-row">
-                    <div class="counter">
-                        <svg fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
-                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
-                        </svg>
-                        <span id="countDisplay">2,743+ active downloads</span>
-                    </div>
-                    <span>&bull;</span>
-                    <a href="https://wa.me/27620728379" target="_blank" rel="noopener noreferrer" class="wa-inline-link">
-                        WhatsApp Setup Help: 062 072 8379
+                <div class="hero-cta-group">
+                    <a href="https://play.google.com/store" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-hero">
+                        Get it on Google Play
+                    </a>
+                    <a href="https://github.com/blackstorey/Kashera/releases/latest/download/Kashera.apk" download class="btn btn-secondary btn-hero">
+                        Direct APK Download
                     </a>
                 </div>
-            </div>
 
-            <!-- Price Banner -->
-            <div class="price-banner">
-                <span class="trial">Start 14-Day Free Trial</span>
-                <span class="divider">|</span>
-                <span class="then">Then <strong>R249</strong> / month</span>
-            </div>
-        </section>
+                <div class="hero-meta">
+                    <span>14-day free trial</span>
+                    <span aria-hidden="true">&middot;</span>
+                    <span>R249/month after trial</span>
+                    <span aria-hidden="true">&middot;</span>
+                    <a href="https://wa.me/27620728379" target="_blank" rel="noopener noreferrer">WhatsApp: 062 072 8379</a>
+                </div>
 
-        <!-- Target Audience Pills -->
-        <section class="audience">
-            <div class="container-md">
-                <p class="eyebrow">Built for fast-moving food kitchens</p>
-                <div class="pill-row">
-                    <span class="pill">Kota Shops</span>
-                    <span class="pill">Mobile Kitchens</span>
-                    <span class="pill">Food Trucks</span>
-                    <span class="pill">Takeaways</span>
-                    <span class="pill">Street Food Stalls</span>
-                    <span class="pill">Food Businesses</span>
+                <div style="margin-top: 24px;">
+                    <div class="trial-strip">
+                        <strong>14-Day Free Trial</strong>
+                        <span aria-hidden="true">&mdash;</span>
+                        <span>Then <span class="price-tag">R249 / month</span></span>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- Real Receipt Section -->
+        <!-- Segments -->
+        <section class="segments" aria-label="Target food businesses">
+            <div class="wrap">
+                <p class="segments-label">Purpose-built for high-velocity kitchens</p>
+                <div class="segments-list">
+                    <span class="segment-chip">Kota Shops</span>
+                    <span class="segment-chip">Mobile Kitchens</span>
+                    <span class="segment-chip">Food Trucks</span>
+                    <span class="segment-chip">Takeaways</span>
+                    <span class="segment-chip">Street Food Stalls</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Real Kitchen Proof -->
         <section class="section">
-            <div class="container-md receipt-grid">
-                <div class="receipt-copy">
-                    <h2 class="font-heading">Feed The Streets&mdash;from Soweto to anywhere.</h2>
-                    <p>This is a real receipt from T M Cafe in White City, Soweto, printed straight from Kashera. Kotas, cold drinks, cash in the till, and a slip the customer can keep.</p>
-                    <p>Your shop name, address, tax rate, footer message, and currency are all set inside the app&mdash;Rand is default, and you can switch to your own currency in settings.</p>
+            <div class="wrap proof-grid">
+                <div class="proof-copy">
+                    <h2 class="font-heading">Engineered for busy counters, not back-office clutter.</h2>
+                    <p>
+                        Every screen in Kashera POS is structured around how real food kitchens operate: quick order entry during lunch rushes, clear stock tracking, and customer slips without slow hardware.
+                    </p>
+                    <p>
+                        Rand is enabled by default, and you can switch currencies inside settings as your kitchen or brand grows.
+                    </p>
+                    <ul class="proof-points">
+                        <li><span class="check-mark" aria-hidden="true">&#10003;</span> Stock tracking &amp; early low-stock alerts</li>
+                        <li><span class="check-mark" aria-hidden="true">&#10003;</span> Sales logs, customer credit tabs &amp; creditor records</li>
+                        <li><span class="check-mark" aria-hidden="true">&#10003;</span> AI stock depletion &amp; busiest day/time forecasts</li>
+                    </ul>
                 </div>
 
-                <div class="receipt-stage">
+                <div class="receipt-frame">
                     <div class="slip-shadow">
-                        <div class="slip" role="img" aria-label="Receipt from T M Cafe, Soweto: six items, total R180.55, paid in cash">
-
+                        <div class="slip" role="img" aria-label="Sample receipt from T M Cafe, Soweto: six items, total R180.55, paid in cash">
                             <p class="slip-name">T M Cafe</p>
                             <div class="slip-addr">
                                 1756 White City<br>
                                 Soweto, Johannesburg 1804<br>
-                                Tel: 0831525566<br>
-                                tumi@store.com
+                                Tel: 0831525566
                             </div>
                             <p class="slip-order">Order #: a18tud</p>
 
@@ -479,204 +481,221 @@
                             <div class="slip-sum"><span>Tax (15.00%):</span><span>R23.55</span></div>
                             <div class="slip-total"><span>TOTAL:</span><span>R180.55</span></div>
 
-                            <div class="slip-pay" style="margin-top:10px;"><span>Payment Method:</span><span>Cash</span></div>
-
-                            <span class="slip-stamp" aria-hidden="true">Paid &middot; Cash</span>
+                            <div class="slip-pay"><span>Payment:</span><span>Cash</span></div>
 
                             <hr class="slip-rule">
 
-                            <p class="slip-meta">22/10/2026 11:14 am<br>Served by: Kamo</p>
-
-                            <hr class="slip-rule">
-
-                            <p class="slip-thanks">Thank you for your business!</p>
-                            <p class="slip-note">Please check your order before leaving. No refunds after departure.</p>
-
-                            <div class="slip-barcode" aria-hidden="true"></div>
-                            <p class="slip-brand">Printed by Kashera POS</p>
+                            <p class="slip-meta">22/10/2026 11:14 am &middot; Staff: Kamo</p>
+                            <p class="slip-thanks" style="margin-top: 10px;">Thank you for your business!</p>
+                            <p class="slip-note">Please check your order before departure.</p>
+                            <p class="slip-brand">Kashera POS</p>
                         </div>
                     </div>
-                    <p class="receipt-caption">Real receipt from T M Cafe, Soweto.</p>
+                    <p class="receipt-caption">Live receipt output from T M Cafe, Soweto.</p>
                 </div>
             </div>
         </section>
 
-        <!-- Features Section -->
-        <section id="features" class="section section-white">
-            <div class="container-md">
-                <div class="section-head">
-                    <h2 class="font-heading">Everything a busy kitchen needs</h2>
-                    <p>Designed specifically for fast-paced food environments.</p>
+        <!-- Features -->
+        <section id="features" class="section section-alt">
+            <div class="wrap">
+                <div class="section-header">
+                    <h2 class="font-heading">Core capabilities for food operations</h2>
+                    <p>Focused tools built for speed, accuracy, and everyday reliability.</p>
                 </div>
 
-                <div class="card-grid cols-3">
-                    <div class="card hoverable">
-                        <div class="icon-box">&#128179;</div>
+                <div class="grid-3">
+                    <div class="card">
+                        <div class="icon-badge" aria-hidden="true">&#9889;</div>
                         <h3 class="font-heading">Fast Checkout</h3>
-                        <p>Process sales quickly during peak hours with a clean layout built to keep lines moving.</p>
+                        <p>Ring up orders quickly during peak hours with an interface built for busy counters.</p>
                     </div>
 
-                    <div class="card hoverable">
-                        <div class="icon-box">&#129388;</div>
+                    <div class="card">
+                        <div class="icon-badge" aria-hidden="true">&#128230;</div>
                         <h3 class="font-heading">Stock &amp; Low-Stock Alerts</h3>
-                        <p>Track stock levels as orders go out and get alerted early before key items run dry.</p>
+                        <p>Monitor ingredient and item stock in real time with alerts before essentials run out.</p>
                     </div>
 
-                    <div class="card hoverable">
-                        <div class="icon-box">&#128214;</div>
-                        <h3 class="font-heading">Recipes &amp; Kitchen Flow</h3>
-                        <p>Link menu items to ingredients and keep orders flowing smoothly from prep to counter.</p>
+                    <div class="card">
+                        <div class="icon-badge" aria-hidden="true">&#128214;</div>
+                        <h3 class="font-heading">Recipes &amp; Prep Flow</h3>
+                        <p>Map menu items to ingredients and keep kitchen prep moving cleanly.</p>
                     </div>
 
-                    <div class="card hoverable">
-                        <div class="icon-box">&#128101;</div>
+                    <div class="card">
+                        <div class="icon-badge" aria-hidden="true">&#128274;</div>
                         <h3 class="font-heading">Staff &amp; Cashier PINs</h3>
-                        <p>Protect your settings with manager authorization PINs and track orders by staff member.</p>
+                        <p>Use PIN access and manager controls to keep counter operations accountable.</p>
                     </div>
 
-                    <div class="card hoverable">
-                        <div class="icon-box">&#128203;</div>
+                    <div class="card">
+                        <div class="icon-badge" aria-hidden="true">&#128203;</div>
                         <h3 class="font-heading">Sales &amp; Credit Records</h3>
-                        <p>Keep organized records of sales, customer credit tabs, and creditors in one place.</p>
+                        <p>Maintain clear records of daily sales, customer credit tabs, and creditors.</p>
                     </div>
 
-                    <div class="card hoverable">
-                        <div class="icon-box">&#9889;</div>
+                    <div class="card">
+                        <div class="icon-badge" aria-hidden="true">&#128200;</div>
                         <h3 class="font-heading">AI Stock &amp; Rush Forecasts</h3>
-                        <p>Forecast stock that will run out and see your busiest and slowest trading days and times.</p>
+                        <p>Predict which stock will run low and identify your busiest days and rush windows.</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- How It Works Section -->
+        <!-- How It Works -->
         <section id="how-it-works" class="section">
-            <div class="container-md">
-                <div class="section-head">
-                    <h2 class="font-heading">Up and running in an afternoon</h2>
-                    <p>No technician, no setup fee.</p>
+            <div class="wrap">
+                <div class="section-header">
+                    <h2 class="font-heading">Get set up in minutes</h2>
+                    <p>Install on Android, configure your menu, and start taking orders.</p>
                 </div>
 
-                <div class="card-grid steps">
+                <div class="grid-3">
                     <div class="card">
-                        <div class="step-num">1</div>
-                        <h3 class="font-heading">Download and sign up</h3>
-                        <p>Install Kashera on Android and create your account. Your 14-day free trial starts straight away.</p>
+                        <div class="step-badge">1</div>
+                        <h3 class="font-heading">Install &amp; start trial</h3>
+                        <p>Get Kashera POS on Android and begin your 14-day free trial immediately.</p>
                     </div>
 
                     <div class="card">
-                        <div class="step-num">2</div>
-                        <h3 class="font-heading">Add your menu &amp; stock</h3>
-                        <p>Enter your food items and prices, add stock or recipes, and switch currency in settings if outside South Africa.</p>
+                        <div class="step-badge">2</div>
+                        <h3 class="font-heading">Configure menu &amp; stock</h3>
+                        <p>Add menu items, prices, stock counts, recipes, and your preferred currency.</p>
                     </div>
 
                     <div class="card">
-                        <div class="step-num">3</div>
-                        <h3 class="font-heading">Add staff and start serving</h3>
-                        <p>Give each cashier and kitchen staff member a PIN, connect their devices, and take your first order.</p>
+                        <div class="step-badge">3</div>
+                        <h3 class="font-heading">Assign PINs &amp; serve</h3>
+                        <p>Set staff PINs, run checkout smoothly, and track stock and rush patterns daily.</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Pricing Section -->
-        <section id="pricing" class="section section-white">
-            <div class="container-sm">
-                <div class="section-head">
-                    <h2 class="font-heading">Simple, honest pricing</h2>
-                    <p>Start free for 14 days. No surprise setup fees.</p>
+        <!-- Pricing -->
+        <section id="pricing" class="section section-alt">
+            <div class="wrap-narrow">
+                <div class="section-header">
+                    <h2 class="font-heading">Transparent pricing</h2>
+                    <p>Try free for 14 days, then continue at a flat monthly rate.</p>
                 </div>
 
-                <div class="price-card">
-                    <p class="trial">14-Day Free Trial Included</p>
-                    <div class="amount">R249<span>/month</span></div>
-                    <p class="after">After your 14-day free trial (Rand default; multi-currency in settings)</p>
+                <div class="pricing-box">
+                    <p class="pricing-trial">14-Day Free Trial</p>
+                    <div class="pricing-amount">R249<span>/mo</span></div>
+                    <p class="pricing-sub">Billed monthly after trial &middot; Rand default, multi-currency supported</p>
 
-                    <ul>
-                        <li><b>&#10003;</b> <span>Fast Android checkout for busy food counters</span></li>
-                        <li><b>&#10003;</b> <span>Stock tracking, low-stock alerts &amp; recipe links</span></li>
-                        <li><b>&#10003;</b> <span>Sales logs, customer credit tabs &amp; creditor records</span></li>
-                        <li><b>&#10003;</b> <span>Staff &amp; cashier PIN protection</span></li>
-                        <li><b>&#10003;</b> <span>AI stock depletion &amp; peak rush-hour forecasts</span></li>
+                    <ul class="pricing-list">
+                        <li><span class="check-mark" aria-hidden="true">&#10003;</span> <span>Fast Android checkout for food businesses</span></li>
+                        <li><span class="check-mark" aria-hidden="true">&#10003;</span> <span>Stock tracking, low-stock alerts &amp; recipes</span></li>
+                        <li><span class="check-mark" aria-hidden="true">&#10003;</span> <span>Sales logs, credit tabs &amp; creditor tracking</span></li>
+                        <li><span class="check-mark" aria-hidden="true">&#10003;</span> <span>Staff &amp; cashier PIN protection</span></li>
+                        <li><span class="check-mark" aria-hidden="true">&#10003;</span> <span>AI stock depletion &amp; rush-hour forecasts</span></li>
                     </ul>
 
-                    <a href="https://github.com/blackstorey/Kashera/releases/latest/download/Kashera.apk" download class="btn btn-md">
+                    <a href="https://play.google.com/store" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block">
                         Start 14-Day Free Trial
                     </a>
 
-                    <p class="price-support-note">
-                        Need help getting set up? Message <a href="https://wa.me/27620728379" target="_blank" rel="noopener noreferrer">062 072 8379 on WhatsApp</a> or email <a href="mailto:info@kasherapos.com">info@kasherapos.com</a>.
+                    <p class="pricing-help">
+                        Questions? Message <a href="https://wa.me/27620728379" target="_blank" rel="noopener noreferrer">062 072 8379</a> or email <a href="mailto:info@kasherapos.com">info@kasherapos.com</a>.
                     </p>
                 </div>
             </div>
         </section>
 
-        <!-- FAQ Section -->
+        <!-- FAQ -->
         <section id="faq" class="section">
-            <div class="container-sm">
-                <div class="section-head">
+            <div class="wrap-narrow">
+                <div class="section-header">
                     <h2 class="font-heading">Frequently asked questions</h2>
-                    <p>Quick answers for food business owners.</p>
+                    <p>Direct answers on fit, features, currency, and support.</p>
                 </div>
 
-                <div class="faq-list">
+                <div class="faq-stack">
                     <details>
                         <summary>
-                            <span>What kind of businesses is Kashera POS built for?</span>
-                            <span class="faq-plus" aria-hidden="true">+</span>
+                            <span>Which businesses is Kashera POS built for?</span>
+                            <span class="plus-icon" aria-hidden="true">+</span>
                         </summary>
-                        <p>Kashera POS is built for food businesses&mdash;especially kota shops, mobile kitchens, food trucks, takeaways, and street food stalls&mdash;where fast service, ingredient stock, and credit tabs matter every day.</p>
+                        <p>Kashera POS is built for food businesses—including kota shops, mobile kitchens, food trucks, takeaways, and street food stalls.</p>
                     </details>
 
                     <details>
                         <summary>
-                            <span>Does Kashera POS calculate profit for me?</span>
-                            <span class="faq-plus" aria-hidden="true">+</span>
+                            <span>Does Kashera POS calculate profit?</span>
+                            <span class="plus-icon" aria-hidden="true">+</span>
                         </summary>
-                        <p>No&mdash;Kashera POS does not calculate profit. Instead, it tracks your stock, sends low-stock alerts, keeps records of sales, credit tabs, and creditors, and uses AI to forecast stock depletion and busiest trading days and times.</p>
+                        <p>No. Kashera POS tracks stock, sends low-stock alerts, keeps records of sales, credit tabs, and creditors, and uses AI to forecast stock depletion and busiest trading days and times.</p>
                     </details>
 
                     <details>
                         <summary>
-                            <span>Can I use it outside South Africa or in another currency?</span>
-                            <span class="faq-plus" aria-hidden="true">+</span>
+                            <span>Can I use currencies other than South African Rand (R)?</span>
+                            <span class="plus-icon" aria-hidden="true">+</span>
                         </summary>
-                        <p>Yes. South African Rand (R) is the default currency, and you can switch to your preferred currency inside the app settings.</p>
+                        <p>Yes. Rand is the default currency, and you can switch to your preferred currency in the app settings.</p>
                     </details>
 
                     <details>
                         <summary>
-                            <span>How do I get help installing or setting up?</span>
-                            <span class="faq-plus" aria-hidden="true">+</span>
+                            <span>How do I reach support?</span>
+                            <span class="plus-icon" aria-hidden="true">+</span>
                         </summary>
-                        <p>Message us on WhatsApp at <a href="https://wa.me/27620728379" target="_blank" rel="noopener noreferrer">062 072 8379</a> or send an email to <a href="mailto:info@kasherapos.com">info@kasherapos.com</a>.</p>
+                        <p>Reach us on WhatsApp at <a href="https://wa.me/27620728379" target="_blank" rel="noopener noreferrer">062 072 8379</a> or via email at <a href="mailto:info@kasherapos.com">info@kasherapos.com</a>.</p>
                     </details>
                 </div>
             </div>
         </section>
 
-        <!-- Android APK Install Note -->
-        <div class="note-wrap">
-            <div class="note">
-                <div class="emoji" aria-hidden="true">&#128241;</div>
-                <div>
-                    <div class="title">Installing the Android APK</div>
-                    <p>If your browser asks for permission to install from this source or warns about an APK download, allow installation for your browser in Android settings and follow the prompts. Questions? Reach out on <a href="https://wa.me/27620728379" target="_blank" rel="noopener noreferrer">WhatsApp (062 072 8379)</a> or <a href="mailto:info@kasherapos.com">info@kasherapos.com</a>.</p>
-                </div>
-            </div>
-        </div>
-
     </main>
 
-    <!-- Footer -->
-    <footer class="site-footer">
-        <div class="container">
-            <p>&copy; 2026 Kashera POS &mdash; Feed The Streets.</p>
-            <div class="footer-links">
-                <a href="https://kasherapos.com/">kasherapos.com</a>
-                <a href="mailto:info@kasherapos.com">info@kasherapos.com</a>
-                <a href="https://wa.me/27620728379" target="_blank" rel="noopener noreferrer">WhatsApp: 062 072 8379</a>
-                <a href="https://github.com/blackstorey/Kashera">GitHub</a>
+    <footer class="footer">
+        <div class="wrap">
+            <div class="footer-top">
+                <div>
+                    <a href="#top" class="brand">
+                        <img src="https://kasherapos.com/icon.png" alt="Kashera POS logo" width="32" height="32">
+                        <span class="brand-name">Kashera POS</span>
+                    </a>
+                    <p class="footer-tagline">Feed The Streets. Android POS software built for food businesses.</p>
+                </div>
+
+                <div class="footer-cols">
+                    <div class="footer-col">
+                        <h4>Product</h4>
+                        <ul>
+                            <li><a href="#features">Features</a></li>
+                            <li><a href="#how-it-works">How it works</a></li>
+                            <li><a href="#pricing">Pricing</a></li>
+                            <li><a href="#faq">FAQ</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-col">
+                        <h4>Install</h4>
+                        <ul>
+                            <li><a href="https://play.google.com/store" target="_blank" rel="noopener noreferrer">Google Play</a></li>
+                            <li><a href="https://github.com/blackstorey/Kashera/releases/latest/download/Kashera.apk" download>Direct APK</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-col">
+                        <h4>Contact</h4>
+                        <ul>
+                            <li><a href="mailto:info@kasherapos.com">info@kasherapos.com</a></li>
+                            <li><a href="https://wa.me/27620728379" target="_blank" rel="noopener noreferrer">WhatsApp: 062 072 8379</a></li>
+                            <li><a href="https://kasherapos.com/">kasherapos.com</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>&copy; 2026 Kashera POS &middot; Feed The Streets</span>
+                <span>kasherapos.com</span>
             </div>
         </div>
     </footer>
