@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Daily Food Stock &amp; Prep Calculator (Kota &amp; Takeaway) | Kashera POS</title>
+    <meta name="description" content="Free daily ingredient stock calculator for kota shops, food trucks, and takeaways. Estimate bread, chips, polony, cheese, and russians needed for your daily order target." />
+    <link rel="canonical" href="https://kasherapos.com/daily-food-stock-calculator.html" />
+    <link rel="icon" type="image/png" href="https://kasherapos.com/icon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg:#F8FAFC; --surface:#FFFFFF; --ink:#0F172A; --muted:#475569; --border:#E2E8F0; --accent:#059669; --accent-hover:#047857; --accent-soft:#ECFDF5; --accent-ink:#065F46; }
+        * { box-sizing:border-box; margin:0; padding:0; }
+        body { font-family:'Inter',sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
+        h1,h2,h3 { font-family:'Plus Jakarta Sans',sans-serif; }
+        a { text-decoration:none; color:inherit; }
+        .wrap { max-width:860px; margin:0 auto; padding:0 20px; }
+        header { background:var(--surface); border-bottom:1px solid var(--border); padding:16px 0; }
+        .nav { display:flex; justify-content:space-between; align-items:center; }
+        .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:18px; }
+        .brand img { width:34px; height:34px; border-radius:10px; background:#020617; }
+        .hero { padding:52px 0 32px; text-align:center; }
+        .badge { display:inline-block; padding:6px 14px; border-radius:999px; background:var(--accent-soft); color:var(--accent-ink); font-size:13px; font-weight:600; margin-bottom:14px; }
+        h1 { font-size:34px; line-height:1.15; letter-spacing:-0.03em; margin-bottom:12px; }
+        .sub { font-size:16px; color:var(--muted); max-width:600px; margin:0 auto; }
+        .calc-box { background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:28px; margin:24px 0 56px; box-shadow:0 4px 16px rgba(15,23,42,0.05); }
+        .controls { display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); margin-bottom:24px; }
+        label { display:block; font-size:13.5px; font-weight:600; margin-bottom:6px; color:var(--ink); }
+        input { width:100%; padding:12px 14px; border:1px solid var(--border); border-radius:12px; font-size:16px; font-family:inherit; }
+        input:focus { outline:2px solid var(--accent); border-color:var(--accent); }
+        .results { display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); background:var(--bg); border:1px solid var(--border); border-radius:16px; padding:20px; margin-bottom:24px; }
+        .stat span { display:block; font-size:12.5px; color:var(--muted); font-weight:500; }
+        .stat strong { font-family:'Plus Jakarta Sans',sans-serif; font-size:24px; color:var(--accent-ink); }
+        .cta-strip { text-align:center; padding-top:8px; }
+        .btn { padding:14px 26px; border-radius:999px; font-weight:600; font-size:15px; display:inline-flex; align-items:center; gap:8px; background:var(--accent); color:#FFF; }
+        .btn:hover { background:var(--accent-hover); }
+        footer { border-top:1px solid var(--border); padding:28px 0; text-align:center; font-size:13px; color:var(--muted); }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="wrap nav">
+            <a href="/" class="brand"><img src="https://kasherapos.com/icon.png" alt="Kashera POS">Kashera POS</a>
+            <a href="https://play.google.com/store/apps/details?id=com.blak.blakpos" class="btn" style="padding:9px 18px;font-size:13.5px;">Get the App</a>
+        </div>
+    </header>
+    <main class="wrap">
+        <section class="hero">
+            <span class="badge">Free Kitchen Prep Tool &middot; No Sign-Up Required</span>
+            <h1>Daily Food &amp; Kota Stock Prep Calculator</h1>
+            <p class="sub">Enter your expected daily order count and safety buffer to estimate exact raw stock quantities before opening your counter.</p>
+        </section>
+
+        <section class="calc-box">
+            <div class="controls">
+                <div>
+                    <label for="orders">Expected Daily Kota / Meal Orders</label>
+                    <input type="number" id="orders" value="80" min="1" max="5000" oninput="calcStock()">
+                </div>
+                <div>
+                    <label for="buffer">Rush Safety Buffer (%)</label>
+                    <input type="number" id="buffer" value="15" min="0" max="100" oninput="calcStock()">
+                </div>
+            </div>
+
+            <div class="results">
+                <div class="stat"><span>Loaves of Bread (4 kotas/loaf)</span><strong id="bread">23</strong></div>
+                <div class="stat"><span>Potatoes / Chips (25kg bags)</span><strong id="chips">4</strong></div>
+                <div class="stat"><span>Polony Rolls (2.5kg)</span><strong id="polony">5</strong></div>
+                <div class="stat"><span>Cheese Slices / Packs</span><strong id="cheese">92</strong></div>
+                <div class="stat"><span>Russians / Vienna Packs</span><strong id="russians">92</strong></div>
+                <div class="stat"><span>Cold Drinks (50% attach)</span><strong id="drinks">46</strong></div>
+            </div>
+
+            <div class="cta-strip">
+                <p style="font-size:14px;color:var(--muted);margin-bottom:14px;">Want Kashera POS to deduct ingredients automatically on every order and alert you before stock runs out?</p>
+                <a href="https://play.google.com/store/apps/details?id=com.blak.blakpos" class="btn">Automate Stock Alerts on Android (14-Day Free Trial)</a>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="wrap"><a href="/">Home</a> &middot; <a href="/kota-shop-pos.html">Kota Shop POS</a> &middot; <a href="/loyverse-alternative-food-business.html">Loyverse Alternative</a> &middot; WhatsApp: 062 072 8379</div>
+    </footer>
+    <script>
+        function calcStock() {
+            const orders = Math.max(0, Number(document.getElementById('orders').value) || 0);
+            const buffer = Math.max(0, Number(document.getElementById('buffer').value) || 0);
+            const total = Math.ceil(orders * (1 + buffer / 100));
+            document.getElementById('bread').textContent = Math.ceil(total / 4);
+            document.getElementById('chips').textContent = Math.max(1, Math.ceil(total / 25));
+            document.getElementById('polony').textContent = Math.max(1, Math.ceil(total / 20));
+            document.getElementById('cheese').textContent = total;
+            document.getElementById('russians').textContent = total;
+            document.getElementById('drinks').textContent = Math.ceil(total * 0.5);
+        }
+        calcStock();
+    </script>
+</body>
+</html>
