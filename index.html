@@ -64,7 +64,8 @@
             --radius-md: 16px;
             --radius-lg: 24px;
             --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
-            --shadow-sm: 0 4px 16px rgba(15, 23, 42, 0.06);
+            --shadow-sm: 0 8px 24px rgba(15, 23, 42, 0.06);
+            --shadow-lg: 0 24px 48px rgba(15, 23, 42, 0.12);
             --shadow-cta: 0 10px 24px rgba(5, 150, 105, 0.22);
         }
 
@@ -81,6 +82,7 @@
         img { display: block; max-width: 100%; }
         a { color: inherit; text-decoration: none; }
         ul { list-style: none; }
+        button { font-family: inherit; }
         h1, h2, h3, .font-heading { font-family: var(--heading); }
         section[id] { scroll-margin-top: 84px; }
         :focus-visible { outline: 3px solid var(--accent-bright); outline-offset: 3px; border-radius: 8px; }
@@ -91,7 +93,7 @@
         /* Header */
         .header {
             position: sticky; top: 0; z-index: 50;
-            background: rgba(248, 250, 252, 0.86);
+            background: rgba(248, 250, 252, 0.88);
             -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
             border-bottom: 1px solid var(--border);
         }
@@ -120,11 +122,11 @@
             display: inline-flex; align-items: center; justify-content: center; gap: 9px;
             font-family: var(--body); font-weight: 600; border-radius: 999px;
             transition: background 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
-            white-space: nowrap;
+            white-space: nowrap; cursor: pointer;
         }
         .btn-primary {
             background: var(--accent); color: #FFFFFF;
-            box-shadow: var(--shadow-cta);
+            box-shadow: var(--shadow-cta); border: none;
         }
         .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
         .btn-secondary {
@@ -133,71 +135,144 @@
         }
         .btn-secondary:hover { border-color: #CBD5E1; background: var(--surface-alt); }
         .btn-nav { padding: 9px 18px; font-size: 13.5px; }
-        .btn-hero { padding: 15px 28px; font-size: 16px; }
+        .btn-hero { padding: 14px 26px; font-size: 15.5px; }
         .btn-block { width: 100%; padding: 14px 24px; font-size: 15px; }
 
-        /* Hero */
+        /* Hero Split */
         .hero {
-            padding: 76px 0 68px;
-            text-align: center;
+            padding: 64px 0 64px;
             background:
-                radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.09), transparent 58%),
+                radial-gradient(circle at 75% 15%, rgba(16, 185, 129, 0.10), transparent 52%),
                 var(--bg);
             border-bottom: 1px solid var(--border);
         }
+        .hero-grid { display: grid; gap: 44px; align-items: center; }
         .pill-badge {
             display: inline-flex; align-items: center; gap: 8px;
             padding: 6px 14px; border-radius: 999px;
             background: var(--accent-soft); border: 1px solid var(--accent-border);
-            color: var(--accent-ink); font-size: 13px; font-weight: 600;
-            margin-bottom: 24px;
+            color: var(--accent-ink); font-size: 12.5px; font-weight: 600;
+            margin-bottom: 20px;
         }
         .status-dot {
             width: 7px; height: 7px; border-radius: 50%; background: var(--accent);
         }
         .hero h1 {
             font-size: 42px; font-weight: 800; color: var(--ink-strong);
-            letter-spacing: -0.03em; line-height: 1.12;
-            max-width: 780px; margin: 0 auto 18px;
+            letter-spacing: -0.035em; line-height: 1.08;
+            margin-bottom: 16px;
         }
         .hero-sub {
-            font-size: 18px; color: var(--muted); max-width: 640px;
-            margin: 0 auto 32px; line-height: 1.6;
+            font-size: 17px; color: var(--muted); max-width: 540px;
+            margin-bottom: 28px; line-height: 1.62;
         }
         .hero-cta-group {
-            display: flex; flex-direction: column; align-items: center;
-            gap: 12px; margin-bottom: 28px;
+            display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px;
         }
-        .hero-meta {
-            display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
-            gap: 10px 18px; font-size: 13.5px; color: var(--subtle);
-        }
-        .hero-meta a { color: var(--accent); font-weight: 600; }
-        .hero-meta a:hover { text-decoration: underline; }
         .trial-strip {
-            display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px;
+            display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px;
             background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-            padding: 12px 22px; font-size: 14px; box-shadow: var(--shadow-xs);
+            padding: 12px 18px; font-size: 13.5px; box-shadow: var(--shadow-xs);
         }
         .trial-strip strong { color: var(--ink-strong); }
-        .trial-strip .price-tag { color: var(--accent); font-weight: 800; font-size: 15.5px; }
+        .trial-strip .price-tag { color: var(--accent); font-weight: 800; font-size: 15px; }
 
-        /* Segments */
-        .segments {
-            padding: 28px 0; background: var(--surface);
-            border-bottom: 1px solid var(--border); text-align: center;
+        /* Interactive POS Preview Card */
+        .app-frame {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            max-width: 470px;
+            width: 100%;
+            margin: 0 auto;
         }
-        .segments-label {
-            font-size: 11.5px; font-weight: 700; letter-spacing: 0.09em;
-            text-transform: uppercase; color: var(--subtle); margin-bottom: 14px;
+        .app-topbar {
+            background: var(--ink-strong);
+            color: #FFFFFF;
+            padding: 14px 18px;
+            display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        }
+        .app-topbar-title {
+            display: flex; align-items: center; gap: 8px;
+            font-family: var(--heading); font-weight: 700; font-size: 13.5px;
+        }
+        .app-live-chip {
+            font-size: 11px; font-weight: 600; padding: 3px 9px;
+            border-radius: 999px; background: rgba(16, 185, 129, 0.18);
+            color: #6EE7B7; border: 1px solid rgba(16, 185, 129, 0.35);
+        }
+        .app-tabs {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            background: var(--surface-alt); border-bottom: 1px solid var(--border);
+            padding: 5px; gap: 4px;
+        }
+        .app-tab {
+            border: none; background: transparent; padding: 8px 10px;
+            border-radius: 10px; font-size: 12.5px; font-weight: 600;
+            color: var(--muted); cursor: pointer; transition: all 0.15s ease;
+        }
+        .app-tab[aria-selected="true"] {
+            background: var(--surface); color: var(--ink-strong);
+            box-shadow: var(--shadow-xs);
+        }
+        .app-body { padding: 18px; }
+        .app-panel { display: none; }
+        .app-panel.active { display: block; }
+        .pos-items { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+        .pos-tile {
+            border: 1px solid var(--border); border-radius: 12px;
+            padding: 11px 12px; background: var(--bg); text-align: left;
+        }
+        .pos-tile strong { display: block; font-size: 13.5px; color: var(--ink-strong); }
+        .pos-tile span { font-size: 12px; color: var(--accent); font-weight: 700; }
+        .pos-summary {
+            border-top: 1px dashed var(--border); padding-top: 12px;
+            display: flex; align-items: center; justify-content: space-between;
+            font-size: 13.5px;
+        }
+        .pos-summary strong { font-family: var(--heading); font-size: 18px; color: var(--ink-strong); }
+        .stock-row {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px;
+            margin-bottom: 9px; font-size: 13px; background: var(--bg);
+        }
+        .stock-badge-warn {
+            background: #FEF3C7; color: #92400E; font-size: 11.5px;
+            font-weight: 700; padding: 3px 9px; border-radius: 999px;
+        }
+        .stock-badge-ok {
+            background: var(--accent-soft); color: var(--accent-ink); font-size: 11.5px;
+            font-weight: 700; padding: 3px 9px; border-radius: 999px;
+        }
+        .forecast-metric {
+            background: var(--bg); border: 1px solid var(--border);
+            border-radius: 12px; padding: 12px 14px; margin-bottom: 10px;
+        }
+        .forecast-metric span { display: block; font-size: 12px; color: var(--subtle); }
+        .forecast-metric strong { font-family: var(--heading); font-size: 16px; color: var(--ink-strong); }
+
+        /* Trust & Segment Bar */
+        .segments {
+            padding: 24px 0; background: var(--surface);
+            border-bottom: 1px solid var(--border);
+        }
+        .trust-bar {
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+            gap: 16px;
         }
         .segments-list {
-            display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+            display: flex; flex-wrap: wrap; gap: 8px;
         }
         .segment-chip {
-            padding: 7px 15px; border-radius: 999px;
+            padding: 6px 14px; border-radius: 999px;
             background: var(--bg); border: 1px solid var(--border);
-            font-size: 13.5px; font-weight: 500; color: var(--ink);
+            font-size: 13px; font-weight: 500; color: var(--ink);
+        }
+        .trust-pills {
+            display: flex; flex-wrap: wrap; gap: 14px;
+            font-size: 13px; font-weight: 600; color: var(--muted);
         }
 
         /* Sections */
@@ -360,12 +435,12 @@
         .footer-bottom a:hover { color: var(--ink-strong); text-decoration: underline; }
 
         @media (min-width: 640px) {
-            .hero { padding: 92px 0 80px; }
-            .hero h1 { font-size: 56px; }
-            .hero-cta-group { flex-direction: row; justify-content: center; }
+            .hero { padding: 80px 0 76px; }
+            .hero h1 { font-size: 52px; }
         }
         @media (min-width: 768px) {
             .nav-links { display: flex; }
+            .hero-grid { grid-template-columns: 1.05fr 0.95fr; }
             .proof-grid { grid-template-columns: 1.05fr 0.95fr; }
             .grid-3 { grid-template-columns: repeat(3, 1fr); }
             .footer-top { flex-direction: row; justify-content: space-between; align-items: flex-start; }
@@ -394,7 +469,7 @@
 
             <div class="header-actions">
                 <a href="https://play.google.com/store/apps/details?id=com.blak.blakpos&pcampaignid=web_share" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-nav">
-                    Get on Google Play
+                    Get Started Free
                 </a>
             </div>
         </div>
@@ -402,56 +477,124 @@
 
     <main id="top">
 
-        <!-- Hero -->
+        <!-- Hero Split with Interactive POS Screen Preview -->
         <section class="hero">
-            <div class="wrap">
-                <div class="pill-badge">
-                    <span class="status-dot" aria-hidden="true"></span>
-                    Feed The Streets &middot; Android POS for Food Businesses
-                </div>
+            <div class="wrap hero-grid">
+                <div>
+                    <div class="pill-badge">
+                        <span class="status-dot" aria-hidden="true"></span>
+                        Android Hospitality POS &middot; Black Storey (Pty) Ltd
+                    </div>
 
-                <h1>Feed The Streets</h1>
-                <p class="hero-sub">
-                    Built for kota shops, mobile kitchens, food trucks, and takeaways. Process orders fast, track stock and low-stock alerts, manage credit tabs, and spot rush hours from Android.
-                </p>
+                    <h1>Feed The Streets</h1>
+                    <p class="hero-sub">
+                        Modern Android point-of-sale built for kota shops, mobile kitchens, food trucks, and takeaways. Fast counter checkout, low-stock alerts, credit tabs, cashier PINs, and AI rush forecasts.
+                    </p>
 
-                <div class="hero-cta-group">
-                    <a href="https://play.google.com/store/apps/details?id=com.blak.blakpos&pcampaignid=web_share" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-hero">
-                        Get it on Google Play
-                    </a>
-                    <a href="https://github.com/blackstorey/Kashera/releases/latest/download/Kashera.apk" download class="btn btn-secondary btn-hero">
-                        Direct APK Download
-                    </a>
-                </div>
+                    <div class="hero-cta-group">
+                        <a href="https://play.google.com/store/apps/details?id=com.blak.blakpos&pcampaignid=web_share" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-hero">
+                            Start 14-Day Free Trial
+                        </a>
+                        <a href="https://wa.me/27620728379?text=Hi%20Kashera%20POS%2C%20I%27d%20like%20onboarding%20help%20for%20my%20food%20business." target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-hero">
+                            Chat with Onboarding
+                        </a>
+                    </div>
 
-                <div class="hero-meta">
-                    <span>14-day free trial</span>
-                    <span aria-hidden="true">&middot;</span>
-                    <span>R249/month after trial</span>
-                    <span aria-hidden="true">&middot;</span>
-                    <a href="https://wa.me/27620728379" target="_blank" rel="noopener noreferrer">WhatsApp: 062 072 8379</a>
-                </div>
-
-                <div style="margin-top: 24px;">
                     <div class="trial-strip">
                         <strong>14-Day Free Trial</strong>
                         <span aria-hidden="true">&mdash;</span>
-                        <span>Then <span class="price-tag">R249 / month</span></span>
+                        <span>Flat <span class="price-tag">R249 / month</span> after trial</span>
+                    </div>
+                </div>
+
+                <!-- Interactive POS Console Preview -->
+                <div class="app-frame" aria-label="Interactive Kashera POS interface preview">
+                    <div class="app-topbar">
+                        <div class="app-topbar-title">
+                            <img src="https://kasherapos.com/icon.png" alt="" width="20" height="20" style="border-radius:5px;">
+                            <span>Kashera Register &middot; Counter 01</span>
+                        </div>
+                        <span class="app-live-chip">PIN Active</span>
+                    </div>
+
+                    <div class="app-tabs" role="tablist" aria-label="Preview views">
+                        <button type="button" class="app-tab" role="tab" aria-selected="true" data-target="panel-checkout">Checkout</button>
+                        <button type="button" class="app-tab" role="tab" aria-selected="false" data-target="panel-stock">Stock Alerts</button>
+                        <button type="button" class="app-tab" role="tab" aria-selected="false" data-target="panel-ai">AI Forecasts</button>
+                    </div>
+
+                    <div class="app-body">
+                        <div id="panel-checkout" class="app-panel active" role="tabpanel">
+                            <div class="pos-items">
+                                <div class="pos-tile">
+                                    <strong>Kasi Kota</strong>
+                                    <span>R28.00</span>
+                                </div>
+                                <div class="pos-tile">
+                                    <strong>Quarter &amp; Chips</strong>
+                                    <span>R45.00</span>
+                                </div>
+                                <div class="pos-tile">
+                                    <strong>Loaded Grill Meal</strong>
+                                    <span>R68.00</span>
+                                </div>
+                                <div class="pos-tile">
+                                    <strong>Cold Beverage</strong>
+                                    <span>R18.00</span>
+                                </div>
+                            </div>
+                            <div class="pos-summary">
+                                <span>Active Order (3 items) &middot; Cash / Tab</span>
+                                <strong>R141.00</strong>
+                            </div>
+                        </div>
+
+                        <div id="panel-stock" class="app-panel" role="tabpanel">
+                            <div class="stock-row">
+                                <span><strong>White Bread Loaves</strong> &middot; 6 left</span>
+                                <span class="stock-badge-warn">Low Stock</span>
+                            </div>
+                            <div class="stock-row">
+                                <span><strong>25kg Potato Bags</strong> &middot; 4 left</span>
+                                <span class="stock-badge-warn">Reorder Soon</span>
+                            </div>
+                            <div class="stock-row">
+                                <span><strong>Polony Rolls (2.5kg)</strong> &middot; 14 left</span>
+                                <span class="stock-badge-ok">Healthy</span>
+                            </div>
+                        </div>
+
+                        <div id="panel-ai" class="app-panel" role="tabpanel">
+                            <div class="forecast-metric">
+                                <span>Predicted Peak Window</span>
+                                <strong>Fri &amp; Sat &middot; 12:30 – 15:00</strong>
+                            </div>
+                            <div class="forecast-metric">
+                                <span>First Item Likely to Deplete</span>
+                                <strong>Loaves &amp; Chips (est. 14:15)</strong>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Segments -->
-        <section class="segments" aria-label="Target food businesses">
-            <div class="wrap">
-                <p class="segments-label">Purpose-built for high-velocity kitchens</p>
+        <!-- Segments & Trust Strip -->
+        <section class="segments" aria-label="Target food businesses and platform trust">
+            <div class="wrap trust-bar">
                 <div class="segments-list">
                     <span class="segment-chip">Kota Shops</span>
                     <span class="segment-chip">Mobile Kitchens</span>
                     <span class="segment-chip">Food Trucks</span>
                     <span class="segment-chip">Takeaways</span>
-                    <span class="segment-chip">Street Food Stalls</span>
+                    <span class="segment-chip">Shisanyamas</span>
+                </div>
+                <div class="trust-pills">
+                    <span>Offline-Ready</span>
+                    <span>&middot;</span>
+                    <span>Role-Based Staff PINs</span>
+                    <span>&middot;</span>
+                    <span>No Hardware Lease</span>
                 </div>
             </div>
         </section>
@@ -465,7 +608,7 @@
                         Every screen in Kashera POS is structured around how real food kitchens operate: quick order entry during lunch rushes, clear stock tracking, and customer slips without slow hardware.
                     </p>
                     <p>
-                        Rand is enabled by default, and you can switch currencies inside settings as your kitchen or brand grows.
+                        South African Rand is enabled by default, with multi-currency options inside settings as your kitchen or brand expands.
                     </p>
                     <ul class="proof-points">
                         <li><span class="check-mark" aria-hidden="true">&#10003;</span> Stock tracking &amp; early low-stock alerts</li>
@@ -620,7 +763,7 @@
                     </a>
 
                     <p class="pricing-help">
-                        Questions? Message <a href="https://wa.me/27620728379" target="_blank" rel="noopener noreferrer">062 072 8379</a> or email <a href="mailto:info@kasherapos.com">info@kasherapos.com</a>.
+                        Need menu onboarding? <a href="https://wa.me/27620728379?text=Hi%20Kashera%20POS%2C%20can%20you%20help%20set%20up%20my%20menu%3F" target="_blank" rel="noopener noreferrer">Message Onboarding</a> or email <a href="mailto:info@kasherapos.com">info@kasherapos.com</a>.
                     </p>
                 </div>
             </div>
@@ -652,7 +795,7 @@
 
                     <details>
                         <summary>How do I get help setting up my menu? <span class="plus-icon" aria-hidden="true">+</span></summary>
-                        <p>Message <a href="https://wa.me/27620728379" target="_blank" rel="noopener noreferrer">062 072 8379 on WhatsApp</a> or email <a href="mailto:info@kasherapos.com">info@kasherapos.com</a> for direct setup assistance.</p>
+                        <p>Reach our team via <a href="https://wa.me/27620728379?text=Hi%20Kashera%20POS%2C%20I%27d%20like%20help%20setting%20up%20my%20menu." target="_blank" rel="noopener noreferrer">WhatsApp Onboarding</a> or email <a href="mailto:info@kasherapos.com">info@kasherapos.com</a> for fast setup support.</p>
                     </details>
                 </div>
             </div>
@@ -688,7 +831,7 @@
                         <h4>Tools &amp; Compare</h4>
                         <ul>
                             <li><a href="/daily-food-stock-calculator.html">Free Food Stock Calculator</a></li>
-                            <li><a href="/loyverse-alternative-food-business.html">Loyverse Alternative (SA)</a></li>
+                            <li><a href="/loyverse-alternative-food-business.html">Loyverse Alternative</a></li>
                             <li><a href="#features">Features</a></li>
                             <li><a href="#pricing">Pricing</a></li>
                             <li><a href="#faq">FAQ</a></li>
@@ -699,7 +842,7 @@
                         <h4>Support</h4>
                         <ul>
                             <li><a href="https://play.google.com/store/apps/details?id=com.blak.blakpos&pcampaignid=web_share" target="_blank" rel="noopener noreferrer">Google Play</a></li>
-                            <li><a href="https://wa.me/27620728379" target="_blank" rel="noopener noreferrer">WhatsApp: 062 072 8379</a></li>
+                            <li><a href="https://wa.me/27620728379?text=Hi%20Kashera%20POS%2C%20I%20need%20support%20with%20my%20account." target="_blank" rel="noopener noreferrer">WhatsApp Support</a></li>
                             <li><a href="mailto:info@kasherapos.com">info@kasherapos.com</a></li>
                         </ul>
                     </div>
@@ -707,10 +850,27 @@
             </div>
 
             <div class="footer-bottom">
-                <span>&copy; 2026 Kashera POS. All rights reserved.</span>
+                <span>&copy; 2026 Black Storey (Pty) Ltd. All rights reserved.</span>
+                <span><a href="/privacy.html">Privacy Policy</a></span>
             </div>
         </div>
     </footer>
+
+    <script>
+        (function () {
+            const tabs = document.querySelectorAll('.app-tab');
+            const panels = document.querySelectorAll('.app-panel');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    tabs.forEach(t => t.setAttribute('aria-selected', 'false'));
+                    panels.forEach(p => p.classList.remove('active'));
+                    tab.setAttribute('aria-selected', 'true');
+                    const panel = document.getElementById(tab.dataset.target);
+                    if (panel) panel.classList.add('active');
+                });
+            });
+        })();
+    </script>
 
 </body>
 </html>
