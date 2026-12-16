@@ -1,158 +1,220 @@
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Privacy Policy</title>
-    <!-- Load Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <title>Privacy Policy | Kashera POS — Black Storey (Pty) Ltd</title>
+    <meta name="description" content="Privacy Policy for Kashera POS, operated by Black Storey (Pty) Ltd. Learn how we collect, protect, and process business and account data under POPIA and Google Play policies." />
+    <link rel="canonical" href="https://kasherapos.com/privacy.html" />
+    <link rel="icon" type="image/png" href="https://kasherapos.com/icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        /* Custom styles for layout and appearance */
+        :root {
+            --bg: #F8FAFC;
+            --surface: #FFFFFF;
+            --ink: #0F172A;
+            --ink-strong: #020617;
+            --muted: #475569;
+            --subtle: #64748B;
+            --border: #E2E8F0;
+            --accent: #059669;
+            --accent-hover: #047857;
+            --heading: 'Plus Jakarta Sans', sans-serif;
+            --body: 'Inter', sans-serif;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
         body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f7f9fb;
+            font-family: var(--body);
+            background: var(--bg);
+            color: var(--ink);
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
         }
-        .policy-container {
-            max-width: 900px;
-            padding: 2.5rem 1.5rem;
-            margin: 2rem auto;
-            background-color: #ffffff;
-            /* Subtle shadow for depth */
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        h1, h2, h3 { font-family: var(--heading); color: var(--ink-strong); }
+        a { color: var(--accent); font-weight: 600; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .header {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 16px 0;
         }
-        .policy-container a {
-            color: #003AFa; /* Custom blue for links */
-            font-weight: 600;
+        .wrap { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+        .nav { display: flex; justify-content: space-between; align-items: center; }
+        .brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--heading); font-weight: 800; font-size: 18px; color: var(--ink-strong); }
+        .brand:hover { text-decoration: none; }
+        .brand img { width: 34px; height: 34px; border-radius: 10px; background: #020617; }
+        .btn-back {
+            padding: 8px 16px; border-radius: 999px; font-size: 13.5px;
+            background: var(--bg); border: 1px solid var(--border); color: var(--ink);
         }
-        .policy-container ul {
-            list-style-type: disc;
-            margin-left: 1.5rem;
+        .btn-back:hover { text-decoration: none; background: #F1F5F9; }
+        .policy-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 40px 28px;
+            margin: 32px auto 64px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+        }
+        h1 { font-size: 32px; font-weight: 800; letter-spacing: -0.025em; margin-bottom: 6px; }
+        .updated { font-size: 13.5px; font-weight: 600; color: var(--subtle); margin-bottom: 24px; }
+        h2 { font-size: 19px; font-weight: 700; margin: 32px 0 12px; scroll-margin-top: 24px; }
+        h3 { font-size: 16px; font-weight: 700; margin: 20px 0 8px; scroll-margin-top: 24px; }
+        p { margin-bottom: 14px; color: var(--muted); font-size: 15px; }
+        ul { margin: 10px 0 18px 22px; color: var(--muted); font-size: 15px; }
+        li { margin-bottom: 8px; }
+        hr { border: none; border-top: 1px solid var(--border); margin: 28px 0; }
+        .toc { display: grid; gap: 6px; margin: 12px 0; }
+        .toc a { font-size: 14px; }
+        footer {
+            background: var(--surface); border-top: 1px solid var(--border);
+            padding: 28px 0; text-align: center; font-size: 13px; color: var(--subtle);
         }
     </style>
 </head>
 <body>
 
-<div class="policy-container rounded-xl">
-    <div data-custom-class="body">
+    <header class="header">
+        <div class="wrap nav">
+            <a href="/" class="brand">
+                <img src="https://kasherapos.com/icon.png" alt="Kashera POS logo">
+                <span>Kashera POS</span>
+            </a>
+            <a href="/" class="btn-back">&larr; Back to Home</a>
+        </div>
+    </header>
 
-        <!-- Header -->
-        <h1 class="text-3xl font-bold text-gray-900 mb-2">PRIVACY POLICY</h1>
-        <p class="text-sm font-semibold text-gray-500 mb-6">Last updated October 20, 2025</p>
+    <main class="wrap">
+        <article class="policy-card">
+            <h1>Privacy Policy</h1>
+            <p class="updated">Last updated December 16, 2026 &middot; Black Storey (Pty) Ltd</p>
 
-        <div class="space-y-6 text-base text-gray-700 leading-relaxed">
-
-            <!-- Introduction -->
             <p>
-                This Privacy Notice for <strong>Kashera</strong> ("<strong>we</strong>," "<strong>us</strong>," or "<strong>our</strong>") describes how and why we might access, collect, store, use, and/or share ("<strong>process</strong>") your personal information when you use our services ("<strong>Services</strong>"), including when you:
+                This Privacy Notice for <strong>Black Storey (Pty) Ltd</strong>, trading as <strong>Kashera POS</strong> ("<strong>we</strong>," "<strong>us</strong>," or "<strong>our</strong>"), describes how and why we access, collect, store, use, and/or share ("<strong>process</strong>") your personal and business information when you use our services ("<strong>Services</strong>"), including when you:
+            </p>
+            <ul>
+                <li>Download and use our mobile application (<strong>Kashera POS</strong>, package ID <code>com.blak.blakpos</code>) on Android.</li>
+                <li>Visit our website at <a href="https://kasherapos.com/">https://kasherapos.com/</a> or use our online tools and landing pages.</li>
+                <li>Engage with us for onboarding, technical support, sales, or account administration.</li>
+            </ul>
+            <p>
+                <strong>Questions or concerns?</strong> If you have any questions about this Privacy Notice or your data rights, contact us at <a href="mailto:info@kasherapos.com">info@kasherapos.com</a>.
             </p>
 
-            <ul class="list-disc ml-6 space-y-2">
-                <li>Download and use our mobile application (<strong>Kashera</strong> or any other application of ours that links to this Privacy Notice).</li>
-                <li>Use <strong>Kashera</strong>. Kashera — Smart POS for Modern Businesses. Kashera is an all-in-one Point of Sale (POS) system designed to help restaurants, cafés, and retail shops manage sales, track stock, and analyze performance effortlessly. With Kashera, you can process orders, monitor inventory, view insightful reports, and manage your staff — all from one clean, easy-to-use app.</li>
-                <li>Engage with us in other related ways, including any sales, marketing, or events.</li>
+            <hr>
+
+            <h2 id="summary">Summary of Key Points</h2>
+            <ul>
+                <li><strong>What personal information do we process?</strong> We process account details (name, email, phone number, shop name), operational records you enter into the app (menu items, stock counts, sales logs, credit tabs), and subscription status. Learn more under <a href="#personalinfo">Personal Information You Disclose to Us</a>.</li>
+                <li><strong>Do we collect information from third parties?</strong> We do not purchase or collect personal profiles from data brokers. Subscription billing status is verified strictly through Google Play.</li>
+                <li><strong>How do we process your information?</strong> We process your data to operate the POS app, sync cloud backups, generate AI stock and peak-hour forecasts for your shop, prevent unauthorized access via staff PINs, and provide customer support.</li>
+                <li><strong>What are your privacy rights?</strong> Under South Africa's <strong>Protection of Personal Information Act (POPIA)</strong> and applicable international privacy laws, you have the right to access, correct, export, or request deletion of your personal and shop data at any time.</li>
             </ul>
 
-            <p class="mt-6">
-                <strong>Questions or concerns?</strong> Reading this Privacy Notice will help you understand your privacy rights and choices. If you do not agree with our policies and practices, please do not use our Services. If you still have any questions or concerns, please contact us at <a href="mailto:blackstoreyinfo@gmail.com" target="_blank">blackstoreyinfo@gmail.com</a>.
-            </p>
+            <hr>
 
-            <hr class="border-gray-200 mt-8 mb-8">
-
-            <!-- Summary of Key Points -->
-            <h2 class="text-xl font-bold text-gray-900" id="summary">SUMMARY OF KEY POINTS</h2>
-            <p class="italic text-sm text-gray-600">
-                This summary provides key points from our Privacy Notice, but you can find out more details about any of these topics by clicking the link following each key point or by using our <a href="#toc">table of contents</a> below to find the section you are looking for.
-            </p>
-
-            <ul class="list-none space-y-4">
-                <li>
-                    <strong>What personal information do we process?</strong> When you visit, use, or navigate our Services, we may process personal information depending on how you interact with us and the Services, the choices you make, and the products and features you use. Learn more about <a href="#personalinfo">personal information you disclose to us</a>.
-                </li>
-                <li>
-                    <strong>Do we process any sensitive personal information?</strong> Some of the information may be considered "special" or "sensitive" in certain jurisdictions. We may process sensitive personal information when necessary with your consent or as otherwise permitted by applicable law. Learn more about <a href="#sensitiveinfo">sensitive information we process</a>.
-                </li>
-                <li>
-                    <strong>Do we collect any information from third parties?</strong> We do not collect any information from third parties.
-                </li>
-                <li>
-                    <strong>How do we process your information?</strong> We process your information to provide, improve, and administer our Services, communicate with you, for security and fraud prevention, and to comply with law. We may also process your information for other purposes with your consent. We process your information only when we have a valid legal reason to do so. Learn more about <a href="#infouse">how we process your information</a>.
-                </li>
-                <li>
-                    <strong>In what situations and with which types of parties do we share personal information?</strong> We may share information in specific situations and with specific categories of third parties. Learn more about <a href="#whoshare">when and with whom we share your personal information</a>.
-                </li>
-                <li>
-                    <strong>What are your rights?</strong> Depending on where you are located geographically, the applicable privacy law may mean you have certain rights regarding your personal information. Learn more about <a href="#privacyrights">your privacy rights</a>.
-                </li>
-                <li>
-                    <strong>How do you exercise your rights?</strong> The easiest way to exercise your rights is by submitting a <a href="https://app.termly.io/dsar/a27bdd5f-a064-4674-b1e5-8bdf4d2bd42c" rel="noopener noreferrer" target="_blank">data subject access request</a>, or by contacting us. We will consider and act upon any request in accordance with applicable data protection laws.
-                </li>
-                <li>
-                    Want to learn more about what we do with any information we collect? <a href="#toc">Review the Privacy Notice in full</a>.
-                </li>
-            </ul>
-
-            <hr class="border-gray-200 mt-8 mb-8">
-
-            <!-- Table of Contents -->
-            <h2 class="text-xl font-bold text-gray-900" id="toc">TABLE OF CONTENTS</h2>
-            <div class="mt-4 space-y-1">
-                <p><a href="#infocollect">1. WHAT INFORMATION DO WE COLLECT?</a></p>
-                <p><a href="#infouse">2. HOW DO WE PROCESS YOUR INFORMATION?</a></p>
-                <p><a href="#legalbases">3. WHAT LEGAL BASES DO WE RELY ON TO PROCESS YOUR PERSONAL INFORMATION?</a></p>
-                <p><a href="#whoshare">4. WHEN AND WITH WHOM DO WE SHARE YOUR PERSONAL INFORMATION?</a></p>
-                <p><a href="#cookies">5. DO WE USE COOKIES AND OTHER TRACKING TECHNOLOGIES?</a></p>
-                <p><a href="#ai">6. DO WE OFFER ARTIFICIAL INTELLIGENCE-BASED PRODUCTS?</a></p>
-                <p><a href="#inforetain">7. HOW LONG DO WE KEEP YOUR INFORMATION?</a></p>
-                <p><a href="#infominors">8. DO WE COLLECT INFORMATION FROM MINORS?</a></p>
-                <p><a href="#privacyrights">9. WHAT ARE YOUR PRIVACY RIGHTS?</a></p>
-                <p><a href="#DNT">10. CONTROLS FOR DO-NOT-TRACK FEATURES</a></p>
-                <p><a href="#uslaws">11. DO UNITED STATES RESIDENTS HAVE SPECIFIC PRIVACY RIGHTS?</a></p>
-                <p><a href="#otherlaws">12. DO OTHER REGIONS HAVE SPECIFIC PRIVACY RIGHTS?</a></p>
-                <p><a href="#policyupdates">13. DO WE MAKE UPDATES TO THIS NOTICE?</a></p>
-                <p><a href="#contact">14. HOW CAN YOU CONTACT US ABOUT THIS NOTICE?</a></p>
-                <p><a href="#request">15. HOW CAN YOU REVIEW, UPDATE, OR DELETE THE DATA WE COLLECT FROM YOU?</a></p>
+            <h2 id="toc">Table of Contents</h2>
+            <div class="toc">
+                <a href="#infocollect">1. What Information Do We Collect?</a>
+                <a href="#infouse">2. How Do We Process Your Information?</a>
+                <a href="#legalbases">3. What Legal Bases Do We Rely On?</a>
+                <a href="#whoshare">4. When and With Whom Do We Share Information?</a>
+                <a href="#cookies">5. Do We Use Cookies and Local Storage?</a>
+                <a href="#ai">6. Artificial Intelligence &amp; Forecasting Features</a>
+                <a href="#inforetain">7. How Long Do We Keep Your Information?</a>
+                <a href="#infominors">8. Do We Collect Information From Minors?</a>
+                <a href="#privacyrights">9. Your Privacy Rights (Including POPIA)</a>
+                <a href="#DNT">10. Controls for Do-Not-Track Features</a>
+                <a href="#policyupdates">11. Updates to This Privacy Notice</a>
+                <a href="#contact">12. How to Contact Us or Delete Your Data</a>
             </div>
 
-            <hr class="border-gray-200 mt-8 mb-8">
+            <hr>
 
-            <!-- Section 1: What Information Do We Collect? -->
-            <h2 class="text-xl font-bold text-gray-900" id="infocollect">1. WHAT INFORMATION DO WE COLLECT?</h2>
-
-            <h3 class="text-lg font-semibold text-gray-800" id="personalinfo">Personal information you disclose to us</h3>
-            <p class="italic text-sm text-gray-600"><strong>In Short:</strong> We collect personal information that you provide to us.</p>
-            <p>
-                We collect personal information that you voluntarily provide to us when you register on the Services, express an interest in obtaining information about us or our products and Services, when you participate in activities on the Services, or otherwise when you contact us.
-            </p>
-
-            <p>
-                <strong>Personal Information Provided by You.</strong> The personal information that we collect depends on the context of your interactions with us and the Services, the choices you make, and the products and features you use. The personal information we collect may include the following:
-            </p>
-            <ul class="list-disc ml-6 space-y-1">
-                <li>names</li>
-                <li>phone numbers</li>
-                <li>email addresses</li>
-                <li>mailing addresses</li>
-                <li>usernames</li>
-                <li>passwords</li>
-                <li>billing addresses</li>
-                <li>debit/credit card numbers</li>
-                <li>contact or authentication data</li>
-                <li>contact preferences</li>
+            <h2 id="infocollect">1. What Information Do We Collect?</h2>
+            <h3 id="personalinfo">Personal information you disclose to us</h3>
+            <p>We collect information that you voluntarily provide when creating a Kashera POS account, setting up your shop profile, or contacting support:</p>
+            <ul>
+                <li><strong>Account &amp; Contact Data:</strong> Name, email address, phone number, business/shop name, and shop address (such as details printed on your customer receipts).</li>
+                <li><strong>Authentication &amp; Access Data:</strong> Login credentials managed securely via Firebase Authentication, as well as manager and cashier PIN codes configured within your shop.</li>
+                <li><strong>Operational &amp; POS Data:</strong> Menu items, prices, ingredient stock levels, supplier/creditor logs, customer credit tab balances, and transaction histories entered into the application.</li>
             </ul>
 
-            <h3 class="text-lg font-semibold text-gray-800" id="sensitiveinfo">Sensitive Information.</h3>
-            <p>When necessary, with your consent or as otherwise permitted by applicable law, we process the following categories of sensitive information:</p>
-            <ul class="list-disc ml-6">
-                <li>financial data</li>
-            </ul>
-
+            <h3 id="sensitiveinfo">Payment Data</h3>
             <p>
-                <strong>Payment Data.</strong> We may collect data necessary to process your payment if you choose to make purchases, such as your payment instrument number, and the security code associated with your payment instrument. All payment data is handled and stored by <strong>Google Play</strong>. You may find their privacy notice link(s) here: <a href="https://payments.google.com/payments/apis-secure/u/0/get_legal_document?ldo=0&ldt=privacynotice&ldl=en-GB" target="_blank">https://payments.google.com/payments/apis-secure/u/0/get_legal_document?ldo=0&ldt=privacynotice&ldl=en-GB</a>.
+                All subscription billing (14-day free trial and R249/month subscription) is processed directly by <strong>Google Play</strong>. Black Storey (Pty) Ltd does not collect, see, or store your credit/debit card numbers or CVV security codes. You can review Google's payment privacy notice at <a href="https://payments.google.com/payments/apis-secure/u/0/get_legal_document?ldo=0&ldt=privacynotice&ldl=en-GB" target="_blank" rel="noopener noreferrer">Google Payments Privacy Notice</a>.
             </p>
 
-        </div>
-    </div>
-</div>
+            <h2 id="infouse">2. How Do We Process Your Information?</h2>
+            <p>We process your information to:</p>
+            <ul>
+                <li>Provide fast offline-first checkout, receipt generation, and multi-device cloud synchronization.</li>
+                <li>Trigger low-stock alerts and maintain accurate sales, customer tab, and creditor records.</li>
+                <li>Generate shop-specific AI stock depletion and rush-hour forecasts.</li>
+                <li>Authenticate users, enforce cashier PIN permissions, and protect against fraud or unauthorized access.</li>
+                <li>Respond to onboarding and technical support inquiries.</li>
+            </ul>
+
+            <h2 id="legalbases">3. What Legal Bases Do We Rely On?</h2>
+            <p>
+                We process your personal information only when we have a valid legal basis to do so under South African law (POPIA) and international standards: namely, to perform our contract with you (delivering Kashera POS), with your explicit consent, to comply with legal obligations, or for legitimate business security and service reliability.
+            </p>
+
+            <h2 id="whoshare">4. When and With Whom Do We Share Information?</h2>
+            <p>We never sell or rent your personal or shop sales data to advertisers or third parties. We share data only with essential infrastructure providers required to run the service:</p>
+            <ul>
+                <li><strong>Google Cloud &amp; Firebase:</strong> Used for encrypted user authentication, cloud database sync, and crash diagnostics.</li>
+                <li><strong>Google Play Billing:</strong> Used strictly to verify active trial and monthly subscription entitlements.</li>
+            </ul>
+
+            <h2 id="cookies">5. Do We Use Cookies and Local Storage?</h2>
+            <p>
+                Kashera POS uses local on-device storage (SQLite/Room) so your register operates reliably offline, along with essential session tokens to keep you signed in. Our website (<code>kasherapos.com</code>) does not serve third-party advertising trackers.
+            </p>
+
+            <h2 id="ai">6. Artificial Intelligence &amp; Forecasting Features</h2>
+            <p>
+                Kashera POS includes built-in analytical forecasting that evaluates your shop's historical order volume and stock movement to predict which ingredients may run low and which days or hours experience peak traffic. Your shop's transaction data is used solely to generate insights for your own business and is never shared publicly.
+            </p>
+
+            <h2 id="inforetain">7. How Long Do We Keep Your Information?</h2>
+            <p>
+                We retain your account and operational records for as long as your Kashera POS account remains active. If you cancel your subscription or request account deletion, we delete or anonymize your personal data within 30 days unless retention is required by tax or statutory law.
+            </p>
+
+            <h2 id="infominors">8. Do We Collect Information From Minors?</h2>
+            <p>
+                Kashera POS is intended for business operators and authorized staff aged 18 or older. We do not knowingly collect personal data from children under 18.
+            </p>
+
+            <h2 id="privacyrights">9. Your Privacy Rights (Including POPIA)</h2>
+            <p>
+                Under South Africa's <strong>Protection of Personal Information Act (POPIA)</strong> and applicable data protection regulations, you have the right to request access to the personal information we hold about you, ask for inaccurate records to be corrected, object to processing, or request permanent deletion of your account and data.
+            </p>
+
+            <h2 id="DNT">10. Controls for Do-Not-Track Features</h2>
+            <p>
+                Because we do not track users across third-party websites for behavioral advertising, our website behaves consistently whether or not a browser Do-Not-Track (DNT) signal is enabled.
+            </p>
+
+            <h2 id="policyupdates">11. Updates to This Privacy Notice</h2>
+            <p>
+                We may update this Privacy Notice from time to time to reflect app improvements or legal requirements. The updated version will be indicated by an updated date at the top of this page.
+            </p>
+
+            <h2 id="contact">12. How to Contact Us or Delete Your Data</h2>
+            <p>
+                To review, update, export, or delete your personal information or Kashera POS account, email our Information Officer at <a href="mailto:info@kasherapos.com">info@kasherapos.com</a> with your registered account email address.
+            </p>
+        </article>
+    </main>
+
+    <footer>
+        <div class="wrap">&copy; 2026 Black Storey (Pty) Ltd &middot; Kashera POS &middot; <a href="/">Home</a> &middot; <a href="mailto:info@kasherapos.com">info@kasherapos.com</a></div>
+    </footer>
 
 </body>
 </html>
